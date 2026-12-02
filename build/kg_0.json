@@ -808,6 +808,29 @@
    }
   },
   {
+   "id": "lab:simulation/haru-3d-lab",
+   "type": "Simulation",
+   "label": {
+    "ko": "조수 하루의 3차원 실험실 (단계마다)",
+    "en": "Haru's 3D coordinate lab"
+   },
+   "page": "index",
+   "anchor": "#hl1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "하루가 x·y·z 좌표로 시범을 보이고 시아·모아가 따라 하는 채점형 실습 여섯 개."
+   }
+  },
+  {
    "id": "lab:analogy/string-on-globe",
    "type": "Analogy",
    "label": {
@@ -1515,6 +1538,48 @@
    "p": "lab:demonstratedBy",
    "o": "lab:simulation/control-room",
    "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-to-cartesian",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/central-angle",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-excess",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/trilateration",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/retraction",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cosine-similarity",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/haru-3d-lab",
+   "anchor": "#hl6",
    "confidence": "high"
   },
   {

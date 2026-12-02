@@ -61,6 +61,39 @@
 .rest b{color:var(--gfp)}
 .tblwrap{overflow-x:auto}
 [hidden]{display:none!important}
+/* 조수 하루의 3차원 실험실 (하루의 실험실 형식: 무대 + 말풍선 + 파트 점 + 계산 노트) */
+.hlab{border:1px solid #d9cdf0;background:linear-gradient(#fbf9ff,#fff 120px);border-radius:16px;padding:16px 18px;margin:22px 0}
+.hl-head h3{margin:2px 0 4px;font-size:19px}.hl-head p{margin:0;color:var(--muted);font-size:14.5px}
+.hl-kick{font:700 11.5px ui-monospace,Menlo,monospace;letter-spacing:.06em;color:#957cc9}
+.hl-badges{display:flex;gap:8px;margin:8px 0 0;flex-wrap:wrap}.hl-badges span{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:2px 10px;color:var(--muted);background:#fff}
+.hl-badges span.ok{border-color:var(--gfp);color:var(--gfp);background:var(--gfp-soft);font-weight:700}
+.hl-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;margin-top:12px;align-items:start}
+@media(max-width:860px){.hl-grid{grid-template-columns:1fr}}
+.hl-stage .cwrap.globe canvas{height:330px}
+@media(max-width:520px){.hl-stage .cwrap.globe canvas{height:280px}}
+.hl-talk{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0}
+.hl-talk>img{width:72px;height:72px;flex:none;border-radius:12px;background:#fff;border:1px solid var(--rule);object-fit:cover;object-position:top}
+.hl-bub{flex:1;background:#fff;border:2px solid var(--c-asst);border-radius:12px;padding:10px 14px;font-size:15px;min-height:72px}
+.hl-who{display:block;font-weight:700;font-size:13px;margin-bottom:2px}
+.hl-in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0 0}
+.hl-in label{font-size:14px;display:flex;align-items:center;gap:6px}
+.hl-in input{width:96px;height:40px;border:1px solid var(--rule);border-radius:8px;padding:0 8px;font:inherit;font-variant-numeric:tabular-nums}
+.hl-in input:focus-visible{outline:3px solid #f1c84a}
+.hl-fb{display:none;gap:8px;align-items:flex-start;margin:10px 0 0;padding:8px 10px;border-radius:10px;font-size:14.5px}
+.hl-fb.good,.hl-fb.bad{display:flex}.hl-fb.good{background:var(--gfp-soft);border:1px solid var(--gfp)}.hl-fb.bad{background:#fff6e6;border:1px solid #e0a21b}
+.hl-fb img{width:40px;height:40px;border-radius:8px;flex:none;object-fit:cover;object-position:top}
+.hl-ctrl{display:flex;gap:8px;align-items:center;justify-content:space-between;margin:10px 0 0}
+.hl-dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.hl-dots button{min-width:34px;height:34px;border-radius:999px;border:1px solid var(--rule);background:#fff;font:inherit;font-size:12.5px;cursor:pointer;padding:0 8px}
+.hl-dots button.on{background:#957cc9;color:#fff;border-color:#957cc9}.hl-dots button.ok{box-shadow:inset 0 -3px 0 var(--gfp)}
+.hl-card{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:10px 12px}
+.hl-card h4{margin:0 0 6px;font-size:13px;color:var(--muted)}
+.hl-note{margin:0;padding-left:0;list-style:none;font-size:14px;font-variant-numeric:tabular-nums}
+.hl-note li{padding:5px 8px;border-radius:8px;margin:2px 0;color:var(--muted);transition:background .2s}
+.hl-note li.on{background:#efe8fb;color:var(--text);font-weight:700}
+.hl-side details.code{margin-top:10px}
+@media(max-width:520px){.hlab{padding:12px}.hl-talk>img{width:44px;height:44px}.hl-bub{padding:8px 10px}.hl-in input{width:74px}.hl-in{gap:6px 10px}}
+
 .srcmap td:first-child{white-space:nowrap}
 </style>
 </head>
@@ -84,8 +117,8 @@
   <h1>구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기</h1>
   <p class="question">땅이 둥글면, 술래는 어디로 뛰어야 가장 빨리 잡을까?</p>
   <p class="lead">반지름 100 m의 작은 공 모양 행성, 구슬 행성에서 연구실 식구 아홉 명이 술래잡기를 합니다. ① 자리를 정하고 ② 거리를 재고 ③ 곧은 길을 찾고 ④ 땅의 휘어짐을 재고 ⑤ 숨은 사람을 찾고 ⑥ 움직이는 사람을 쫓습니다. 평평한 지도로 계산하면 어디서 틀리는지, 그리고 그 계산을 매 순간 대신 해 주는 인공지능이 왜 쓸모 있는지 직접 돌려 보며 확인합니다.</p>
-  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.0</p>
-  <div class="start"><b>처음이라면</b> 위에서 아래로 차례대로 보세요. 수식이 나오는 곳마다 조수 하루가 대신 묻고, 작은 숫자로 한 번 계산해 봅니다. 큰 그림의 <b>쉼표</b> 두 곳에서 멈췄다가 다음에 이어 봐도 됩니다.</div>
+  <p class="byline">글 · 안상선 ((주)M-Robo 대표) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">저자 소개</a> · 2026-12-03 · v1.1</p>
+  <div class="start"><b>처음이라면</b> 위에서 아래로 차례대로 보세요. 수식이 나오는 곳마다 조수 하루가 대신 묻고, 작은 숫자로 한 번 계산해 봅니다. 큰 그림의 <b>쉼표</b> 두 곳에서 멈췄다가 다음에 이어 봐도 됩니다. 단계마다 <b>조수 하루의 3차원 실험실</b>이 있어요. 하루가 x·y·z 좌표로 시범을 보이면 시아와 모아가 따라 하고, 여러분도 숫자 상자에 답을 넣어 채점해 볼 수 있습니다.</div>
   <div class="kpis" aria-label="숫자 요약">
     <div class="kpi m"><b>9명 · 36쌍</b><span>술래잡기 식구와 서로 사이의 거리 수</span></div>
     <div class="kpi r"><b>315.2 m</b><span>평평한 지도로 잰 시아 → X1<sup>①</sup></span></div>
@@ -101,7 +134,7 @@
     <li><b>왜 중요한가</b> 땅이 둥글면 평평한 지도의 직선과 자가 틀립니다. 비행기 항로, 배송 거리, 휴대폰 위치, 검색·추천 AI가 모두 이 계산을 씁니다.</li>
     <li><b>업무에서는</b> "지도에서 재 보니 가깝네요"라는 말에 "둥근 땅의 거리로 다시 계산했나요?"라고 물을 수 있게 됩니다.</li>
   </ol>
-  <p class="plain-note">코드와 수식을 몰라도 됩니다. 행성 그림을 손가락이나 마우스로 끌어 돌리고, 버튼과 슬라이더만 움직이면 됩니다.</p>
+  <p class="plain-note">코드와 수식을 몰라도 됩니다. 단계마다 있는 "조수 하루의 3차원 실험실"은 <a href="https://github.com/adminmrobo/Dropout-neural-network-tutorial">하루의 실험실 EP.01 뉴런의 드롭아웃</a>과 같은 형식으로, 하루의 시범을 시아·모아가 따라 합니다. 행성 그림을 손가락이나 마우스로 끌어 돌리고, 버튼과 슬라이더만 움직이면 됩니다.</p>
   <details class="abbr"><summary>영어 약어·기호 풀이 (8개)</summary><div class="abbr-list">
     <div><b>φ (파이)</b> <span>위도</span> — 적도에서 북쪽(+)·남쪽(−)으로 몇 도인가. −90° ~ 90°.</div>
     <div><b>λ (람다)</b> <span>경도</span> — 기준선(경도 0°)에서 동쪽(+)·서쪽(−)으로 몇 도인가. −180° ~ 180°.</div>
@@ -183,6 +216,7 @@
     <div class="minis"><div class="mini m"><span>x (앞)</span><b id="m1x">—</b></div><div class="mini a"><span>y (오른쪽)</span><b id="m1y">—</b></div><div class="mini g"><span>z (위)</span><b id="m1z">—</b></div><div class="mini r"><span>중심에서 거리</span><b id="m1r">—</b></div></div>
     <div class="insight" id="i1" aria-live="polite"></div>
   </div>
+  <div id="hl1"></div>
   <div data-dlg="l1z"></div>
   <p class="lim"><b>이 단계의 한계</b> 자리를 숫자로 적었지만, 두 사람 사이가 얼마나 먼지는 아직 모릅니다 → ② 거리.</p>
   <div class="quiz" data-quiz="l1"></div>
@@ -233,6 +267,7 @@
       <li>숫자가 그럴듯한가? — 북극 관제탑의 하루와 X1 사이가 지도로는 315.2 m, 행성 반 바퀴(314.2 m)보다 깁니다. 둥근 행성에서 반 바퀴보다 먼 두 점은 없지요.</li></ol>
     <p class="aiverdict"><b>판정</b> 실제로 가장 가까운 사람은 X1(78.5 m), X2는 89.1 m입니다. 계산이 빨라도 가정이 틀리면 순위가 뒤집힙니다.</p></div>
   <div class="bridge field"><b>현장에 옮기면</b> 배송·차량 배차 시스템에서는 거리 함수를 먼저 검사합니다. 같은 두 점의 거리가 지구 반 바퀴(약 20,000 km)를 넘거나, 북쪽 도시에서만 배차 순위가 이상하면 평평한 지도 공식을 의심합니다. <span class="lim">한계: 실제 도로 거리는 큰 원보다 길다. 큰 원은 "이보다 짧을 수 없는" 기준선이다.</span></div>
+  <div id="hl2"></div>
   <div data-dlg="l2z"></div>
   <p class="lim"><b>이 단계의 한계</b> 거리는 알았지만, 실제로 어느 쪽으로 뛰어야 그 거리만큼만 가는지는 모릅니다 → ③ 곧은 길.</p>
   <div class="quiz" data-quiz="l2"></div>
@@ -275,6 +310,7 @@
     <div class="insight" id="i3" aria-live="polite"></div>
   </div>
   <div class="bridge field"><b>현장에 옮기면</b> 장거리 물류 비용을 견적할 때 두 도시의 위도가 높을수록(유럽·북미·러시아) 지도 직선과 큰 원의 차이가 커집니다. 가까운 시내 배송(수십 km)은 평평한 근사로도 차이가 아주 작습니다. <span class="lim">한계: 실제 지구는 완전한 공이 아니라 적도 쪽이 조금 부푼 모양이라, 정밀 측량은 더 복잡한 식을 쓴다.</span></div>
+  <div id="hl3"></div>
   <div data-dlg="l3z"></div>
   <p class="lim"><b>이 단계의 한계</b> 큰 원으로 세 사람이 둘러싸면, 평평한 땅에서 배운 "삼각형 각의 합 180°"가 깨집니다 → ④ 휘어짐.</p>
   <div class="quiz" data-quiz="l3"></div>
@@ -317,6 +353,7 @@
     <div class="insight" id="i4" aria-live="polite"></div>
   </div>
   <div class="assume"><b>이 단계의 가정</b> 안장 놀이터는 "휘어짐이 구슬 행성과 크기는 같고 방향만 반대(K = −1/R²)"인 공간으로 단순화했습니다. 실제로 끝없이 이어진 안장 모양 공간은 3차원 안에 매끈하게 다 만들 수 없어서, 그림 대신 원 둘레 숫자로만 비교합니다.</div>
+  <div id="hl4"></div>
   <div data-dlg="l4z"></div>
   <p class="lim"><b>이 단계의 한계</b> 땅이 얼마나 휘었는지는 알았지만, 동굴에 숨은 X3의 자리는 모릅니다 → ⑤ 찾기.</p>
   <div class="quiz" data-quiz="l4"></div>
@@ -356,6 +393,7 @@
     <div class="insight" id="i5" aria-live="polite"></div>
   </div>
   <div class="bridge field"><b>현장에 옮기면</b> 실내 위치 시스템을 들일 때는 "기준점(공유기·비콘)이 셋 이상, 한쪽에 몰리지 않게"를 먼저 확인합니다. 기준점이 한 줄로 늘어서 있으면 원들이 비슷한 곳에서 스쳐 지나가 위치가 크게 흔들립니다. <span class="lim">한계: 실제 신호는 벽·사람에 막혀 거리가 늘 조금 틀린다.</span></div>
+  <div id="hl5"></div>
   <div data-dlg="l5z"></div>
   <p class="lim"><b>이 단계의 한계</b> 숨은 자리는 찾았지만, 들킨 X3는 달아납니다. 움직이는 사람을 쫓으려면 매 걸음 방향을 다시 정해야 합니다 → ⑥ 쫓기.</p>
   <div class="quiz" data-quiz="l5"></div>
@@ -400,6 +438,7 @@
   </div>
   <div class="bridge gen"><b>생성 AI로 치면</b> 질문 "고양이 사료 추천"과 문서 두 개를 숫자 화살표로 바꿨다고 해 봅시다. 화살표 (3, 4, 0)과 (4, 3, 0)은 길이가 5라 5로 나누면 (0.6, 0.8, 0)과 (0.8, 0.6, 0). 곱해 더하면 0.48 + 0.48 = 0.96 = cos 16.26°. 중심각이 작을수록 뜻이 가깝습니다. 검색 AI가 하는 일은 결국 둥근 공간에서 "가장 가까운 사람 찾기", 곧 ② 거리의 술래잡기입니다. <span class="lim">한계: 실제 화살표는 숫자가 수백~수천 개라 그림으로는 못 그리지만 계산 규칙은 같다.</span></div>
   <div class="bridge field"><b>현장에 옮기면</b> 드론·로봇의 자세(어느 쪽을 보고 있나)도 "길이 1"이나 "회전" 같은 조건을 지켜야 하는 값이라, 제어 소프트웨어가 매 계산 뒤 조건에 다시 맞추는 단계를 둡니다. 이 단계를 빼먹으면 작은 오차가 쌓여 자세가 이상해집니다. <span class="lim">한계: 이 페이지는 공 하나만 다룬다. 실제 문제는 조건이 더 복잡한 공간이다.</span></div>
+  <div id="hl6"></div>
   <div data-dlg="l6z"></div>
   <p class="lim"><b>이 단계의 한계</b> 멈춰 있는 X3는 이렇게 쫓으면 됩니다. 하지만 X3가 달리면 "어디를 겨냥할까"를 매 순간 다시 정해야 합니다 → 대결.</p>
   <div class="quiz" data-quiz="l6"></div>
@@ -529,6 +568,7 @@
 /*@@SPRITES@@*/
 /*@@SPHMATH@@*/
 /*@@COMMON@@*/
+/*@@HARULAB@@*/
 /*@@PAGE@@*/
 </script>
 </body>

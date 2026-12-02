@@ -35,7 +35,7 @@ function attach(H,kg,refs,meta){
 const pages=[['p0.src.html','index.html','0']];
 for(const [src,out,n] of pages){
   let H=rd(src).replace('<!--@@CSS@@-->','<style>\n'+css+'\n</style>')
-    .replace('/*@@SPRITES@@*/',()=>sprites).replace('/*@@SPHMATH@@*/',()=>sphmath).replace('/*@@COMMON@@*/',()=>common).replace('/*@@PAGE@@*/',()=>rd('page.js'));
+    .replace('/*@@SPRITES@@*/',()=>sprites).replace('/*@@SPHMATH@@*/',()=>sphmath).replace('/*@@COMMON@@*/',()=>common).replace('/*@@HARULAB@@*/',()=>rd('haru_lab.js')).replace('/*@@PAGE@@*/',()=>rd('page.js'));
   if(H.indexOf('<!-- px-fix v1 -->')<0)H=H.replace('</head>',()=>rd('pxfix.html')+'\n</head>');
   const kf=path.join(B,'kg_'+n+'.json');
   if(fs.existsSync(kf))H=attach(H,JSON.parse(fs.readFileSync(kf,'utf8')),JSON.parse(rd('refs_'+n+'.json')),JSON.parse(rd('meta_'+n+'.json')));

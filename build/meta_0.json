@@ -16,7 +16,7 @@
   }
  ],
  "date": "2026-12-03",
- "version": "1.0",
+ "version": "1.1",
  "language": [
   "ko"
  ],
@@ -40,5 +40,5 @@
  "educationalLevel": "입문",
  "learningResourceType": "interactive explainer",
  "registry": "KG_00_registry 0.2",
- "suggestedCitation": "안상선 (2026). 구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기. v1.0."
+ "suggestedCitation": "안상선 (2026). 구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기. v1.1."
 }

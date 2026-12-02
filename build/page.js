@@ -43,6 +43,8 @@ Globe.prototype.view=function(y,p){this.yaw=y*D;this.pitch=p*D;this.dirty=true;}
 function vbtns(host,G,list){host.innerHTML='';[['⟲ 서쪽으로',function(){G.yaw-=Math.PI/6;}],['동쪽으로 ⟳',function(){G.yaw+=Math.PI/6;}],['북극 위에서',function(){G.pitch=1.4;}],['처음 각도',function(){G.yaw=G.home[0];G.pitch=G.home[1];}]].concat(list||[]).forEach(function(b){
   var e=document.createElement('button');e.type='button';e.className='bt';e.textContent=b[0];e.onclick=function(){b[1]();G.dirty=true;};host.appendChild(e);});}
 
+window.LabGlobe=Globe;window.LabVbtns=vbtns;
+
 /* ── 평평한 지도 (위도·경도를 그대로 편 등장방형 지도) ── */
 function FlatMap(cv,draw){var o={cv:cv,dirty:true};U.reg(cv,function(dt){if(o.dirty||dt===0){var r=U.setup(cv),g=r.g,w=r.w,h=r.h,pad=22,W=w-pad*2,H=Math.min(h-40,W/2);
     var x0=pad,y0=(h-H)/2;o.X=function(lon){return x0+(lon+180)/360*W;};o.Y=function(lat){return y0+(90-lat)/180*H;};o.g=g;
@@ -228,6 +230,7 @@ function circleAround(c,dist){var th=dist/R,a=S.unit(S.xyz(c[0],c[1])),t1=Math.a
 function twoCircles(c1,d1,c2,d2){var a=S.unit(S.xyz(c1[0],c1[1])),b=S.unit(S.xyz(c2[0],c2[1])),g=S.dot(a,b),k1=Math.cos(d1/R),k2=Math.cos(d2/R),al=(k1-k2*g)/(1-g*g),be=(k2-k1*g)/(1-g*g),
   base=[0,1,2].map(function(i){return al*a[i]+be*b[i];}),n=S.cross(a,b),q=1-(al*al+be*be+2*al*be*g);if(q<0)return [];var ga=Math.sqrt(q/(1-g*g));
   return [1,-1].map(function(sg){return S.latlon([0,1,2].map(function(i){return base[i]+sg*ga*n[i];}));});}
+window.circleAround=circleAround;
 (function(){var hide=P.x3,on=[],dist={};SEEK.forEach(function(k){dist[k]=S.gc(P[k],hide);});
   function cand(){if(on.length===0)return null;if(on.length===1)return 'ring';if(on.length===2)return twoCircles(P[on[0]],dist[on[0]],P[on[1]],dist[on[1]]);return [S.trilat(on.map(function(k){return P[k];}),on.map(function(k){return dist[k];}))];}
   var G=new Globe($('#cv5'),{yaw:80,pitch:15,draw:function(g,G){on.forEach(function(k){G.line(circleAround(P[k],dist[k]),col(k),2.4);});SEEK.forEach(function(k){G.who(k,null,null,24);});
@@ -346,6 +349,9 @@ var DR=duelRun();$('#kd').textContent=fmt(DR.pure.t,1)+'초 vs '+fmt(DR.lead.t,1
   U.btns($('#tab7'),[['tbl','거리표'],['hide','숨은 사람'],['run','쫓기']],tab,function(v){tab=v;$('#desc7').textContent=DESC[v];$('#pt7').textContent='상황 — '+{tbl:'거리표: 36쌍을 다시 매기기',hide:'숨은 사람: 원 세 개가 만나는 곳',run:'쫓기: 같은 속도에서도 잡을 수 있을까'}[v];ctrl();upd();});
   $('#desc7').textContent=DESC[tab];$('#pt7').textContent='상황 — 거리표: 36쌍을 다시 매기기';ctrl();upd();
   window.__lab7={set:function(o){if(o.tab){tab=o.tab;ctrl();}if(o.sel!=null){sel=pairs[o.sel];touched.tbl=true;if(sel===maxG)PASS.m1=true;}if(o.lat!=null){H.lat=o.lat;H.lon=o.lon;touched.hide=true;}if(o.vr!=null){RUN.vr=o.vr;RUN.strat=o.strat;RUN.ev=o.ev;touched.run=true;runSim();}upd();return {PASS:PASS,res:RES?{me:RES.me.caught?RES.me.t:null,other:RES.other.caught?RES.other.t:null}:null};},pairs:pairs,maxG:pairs.indexOf(maxG),maxM:pairs.indexOf(maxM)};})();
+
+/* ── 조수 하루의 3차원 실험실 ── */
+if(window.HARU_SPECS)HARU_SPECS();
 
 /* ── 용어·퀴즈 ── */
 U.Gloss({

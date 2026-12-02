@@ -20,11 +20,13 @@
 | 대결 | 달리는 X3, 누가 먼저? | 보이는 곳 쫓기 257.3초 vs 앞질러 가기 139.8초 → 주판봇 승 |
 | 실전 연습장 | 북극 관제실 | 거리표 36쌍 · 숨은 사람 · 같은 속도로 잡기 (미션 3개) |
 
+단계마다 **조수 하루의 3차원 실험실**이 있습니다. [하루의 실험실 EP.01](https://github.com/adminmrobo/Dropout-neural-network-tutorial) 형식(무대 + 말풍선 + 계산 노트)으로, 하루가 x·y·z 좌표로 시범을 보이면 시아와 모아가 따라 하고, 읽는 분도 숫자 상자에 답을 넣어 채점합니다.
+
 ## 폴더
 | 경로 | 내용 |
 |---|---|
 | `index.html` | 완성 페이지 (단일 파일, 외부 요청은 글꼴 하나) |
-| `build/` | 조립 원본: `p0.src.html`, `page.js`, `sphmath.js`(계산), `common.css/js`, `sprites96.js`, `kg_defs.py`, `make_cover.py`, `make_sprites.py`, `build.js` |
+| `build/` | 조립 원본: `p0.src.html`, `page.js`, `haru_lab.js`(하루의 3차원 실험실), `sphmath.js`(계산), `common.css/js`, `sprites96.js`, `kg_defs.py`, `make_cover.py`, `make_sprites.py`, `build.js` |
 | `code/` | 검사: `check_page.py`(브라우저), `check_numbers.js`(숫자 검산), `kg_check_report.md` |
 | `plan/` | 기획안, 구성 전·구성 후 페르소나 검사 |
 | `img/` | 표지 `cover_01.webp`(1600×900), `og_cover.png`, `thumb_01.webp` |

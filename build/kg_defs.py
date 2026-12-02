@@ -42,6 +42,7 @@ nodes=[
  N("lab:simulation/trilateration-globe","Simulation","거리 신호 원 겹치기","Trilateration on the globe","#lv5",2,"신호 하나·둘·셋을 켜며 후보 자리가 원 → 두 점 → 한 점으로 줄어든다."),
  N("lab:simulation/tangent-steps","Simulation","평평한 걸음과 붙이기","Tangent steps and retraction","#lv6",2,"평평하게만 / 붙이기 / 큰 원 걸음으로 20걸음을 비교."),
  N("lab:simulation/control-room","Simulation","북극 관제실 (실전 연습장)","Polar control room","#practice",2,"거리표·숨은 사람·쫓기 세 화면과 미션 세 개."),
+ N("lab:simulation/haru-3d-lab","Simulation","조수 하루의 3차원 실험실 (단계마다)","Haru's 3D coordinate lab","#hl1",1,"하루가 x·y·z 좌표로 시범을 보이고 시아·모아가 따라 하는 채점형 실습 여섯 개."),
  N("lab:analogy/string-on-globe","Analogy","지구본 위 팽팽한 실","String stretched on a globe","#lv3",1,"지구본 위 두 점에 실을 당기면 큰 원을 따라 놓인다.",fam='geodesics'),
  N("lab:analogy/flight-routes","Analogy","북쪽으로 휜 비행기 항로","Curved flight routes","#lv3",1,"지도에서 휜 항로가 둥근 지구에서는 곧은 길이다."),
  N("lab:claim/gps-four-satellites","Claim","GPS 수신기는 위성 넷 이상으로 자리와 시계 오차를 함께 푼다","GPS receivers use four or more satellites","#lv5",2,"세 위성으로 삼변측량을 하고 네 번째 위성으로 수신기 시계 오차를 보정한다.",src=[{"ref":"psu_geog862_nav","loc":"The Navigation Solution"},{"ref":"wikidocs_gps_2026","loc":"핵심요약"}]),
@@ -121,6 +122,12 @@ edges=[
  E("lab:simulation/control-room","lab:raises","lab:question/equal-speed-capture","#practice"),
  E("lab:method/lead-pursuit","lab:demonstratedBy","lab:simulation/control-room","#practice"),
  E("lab:method/trilateration","lab:demonstratedBy","lab:simulation/control-room","#practice"),
+ E("lab:concept/spherical-to-cartesian","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl1"),
+ E("lab:concept/central-angle","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl2"),
+ E("lab:concept/spherical-excess","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl4"),
+ E("lab:method/trilateration","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl5"),
+ E("lab:method/retraction","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl6"),
+ E("lab:concept/cosine-similarity","lab:demonstratedBy","lab:simulation/haru-3d-lab","#hl6"),
  E("lab:concept/antipode","lab:relatedTo","lab:concept/finite-unbounded-surface","#lv3"),
  E("lab:limitation/pole-longitude","lab:broader","lab:topic/coordinates","#lv1"),
  E("lab:limitation/map-stretch","lab:broader","lab:topic/projections","#lv2"),
@@ -152,10 +159,10 @@ refs=[
   "lab":{"work":"lab:work/barachant2012multiclass","role":"background","supports":["lab:method/riemannian-optimization"],"locs":[],"verified":{"title":True,"author":True,"year":True,"doi":False,"pages":False},"checkedBy":"서지 정보 (DOI·쪽 미확인)"}},
 ]
 meta={"title":"구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기","series":"구슬 행성 술래잡기","number":"1","creator":[{"name":"안상선","role":"author","affiliation":"(주)M-Robo"}],"contributor":[{"name":"AI 보조 제작","role":"assistant"}],
- "date":"2026-12-03","version":"1.0","language":["ko"],"license":"","url":"https://adminmrobo.github.io/sphere_tag_lab/","domain":["geom","ai"],
+ "date":"2026-12-03","version":"1.1","language":["ko"],"license":"","url":"https://adminmrobo.github.io/sphere_tag_lab/","domain":["geom","ai"],
  "about":["lab:concept/great-circle-distance","lab:concept/great-circle","lab:concept/spherical-excess","lab:method/trilateration","lab:method/retraction","lab:method/lead-pursuit"],
  "basedOn":["user_infographics_noneuclid"],"educationalLevel":"입문","learningResourceType":"interactive explainer","registry":"KG_00_registry 0.2",
- "suggestedCitation":"안상선 (2026). 구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기. v1.0."}
+ "suggestedCitation":"안상선 (2026). 구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기. v1.1."}
 ids={n['id'] for n in nodes}
 for e in edges:
     for k in ('s','o'):
