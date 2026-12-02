@@ -1,0 +1,25 @@
+{
+  "series_ko": "구슬 행성 술래잡기",
+  "title_ko": "구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기",
+  "site_title": "구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기",
+  "site_url": "https://adminmrobo.github.io/sphere_tag_lab/",
+  "updated": "2026-12-03",
+  "skill": "ai-lab-explainer-plain 1.6",
+  "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"],
+  "robot": "jupanbot-v2",
+  "items": [
+    {
+      "page": "index.html",
+      "id": "cover_01",
+      "kind": "cover",
+      "status": "ok",
+      "method": "build/make_cover.py (코드로 그린 16비트 픽셀풍, 800×450 격자 → ×2 NEAREST = 1600×900 WebP)",
+      "files": ["img/cover_01.webp"],
+      "prompt_for_regeneration": "COVER_PROMPTS_sphere_tag_lab.md#cover_01"
+    },
+    {"page": "index.html", "id": "og_cover", "kind": "og", "status": "ok", "source_of": "cover_01", "files": ["img/og_cover.png"]},
+    {"page": "index.html", "id": "thumb_01", "kind": "thumb", "status": "ok", "source_of": "cover_01", "files": ["img/thumb_01.webp"]}
+  ],
+  "ontology": {"pages": [{"path": "index.html", "kg": true, "export": true}]},
+  "i18n": {"langs": ["ko"], "pages": ["index.html"]}
+}

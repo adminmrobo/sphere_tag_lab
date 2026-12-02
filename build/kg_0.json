@@ -1,0 +1,1570 @@
+{
+ "version": "1.3",
+ "page": "index",
+ "nodes": [
+  {
+   "id": "lab:concept/latitude-longitude",
+   "type": "Concept",
+   "label": {
+    "ko": "위도·경도",
+    "en": "Latitude and longitude"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "coordinates",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "둥근 땅의 자리를 적는 두 각. 위도는 적도에서 남북으로, 경도는 기준선에서 동서로 몇 도인가."
+   }
+  },
+  {
+   "id": "lab:concept/spherical-to-cartesian",
+   "type": "Concept",
+   "label": {
+    "ko": "위도·경도 → 3차원 좌표",
+    "en": "Spherical to Cartesian coordinates"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "coordinates",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "x = R cos φ cos λ, y = R cos φ sin λ, z = R sin φ. 계산은 중심을 원점으로 한 좌표로 한다."
+   }
+  },
+  {
+   "id": "lab:limitation/pole-longitude",
+   "type": "Limitation",
+   "label": {
+    "ko": "극에서는 경도가 뜻이 없다",
+    "en": "Longitude is undefined at the poles"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위도 ±90°에서는 경도가 무엇이든 같은 한 점이다. 지도 맨 위 줄 전체가 한 점."
+   }
+  },
+  {
+   "id": "lab:concept/central-angle",
+   "type": "Concept",
+   "label": {
+    "ko": "중심각",
+    "en": "Central angle"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geodesics",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "행성 중심에서 두 점을 바라본 각. 두 좌표의 내적 ÷ R² = cos(중심각)."
+   }
+  },
+  {
+   "id": "lab:method/spherical-law-of-cosines",
+   "type": "Method",
+   "label": {
+    "ko": "구면 코사인 법칙",
+    "en": "Spherical law of cosines"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "cos θ = sin φ₁ sin φ₂ + cos φ₁ cos φ₂ cos Δλ. 위도·경도로 중심각을 구한다."
+   }
+  },
+  {
+   "id": "lab:concept/great-circle-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "땅 위 최단 거리 (큰 원 거리)",
+    "en": "Great-circle distance"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geodesics",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "반지름 × 중심각(라디안). 둥근 땅 위에서 두 점 사이의 가장 짧은 거리."
+   }
+  },
+  {
+   "id": "lab:concept/chord-distance",
+   "type": "Concept",
+   "label": {
+    "ko": "땅속 직선 (현)",
+    "en": "Chord distance"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "2R sin(θ/2). 두 점을 땅속으로 곧게 잇는 직선. 땅 위로는 갈 수 없다."
+   }
+  },
+  {
+   "id": "lab:method/equirectangular-map-distance",
+   "type": "Method",
+   "label": {
+    "ko": "평평한 지도 위 자",
+    "en": "Equirectangular map distance"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "projections",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위도·경도 차를 그대로 가로세로로 놓고 피타고라스로 잰 거리. 1° = 1.745 m."
+   }
+  },
+  {
+   "id": "lab:limitation/map-stretch",
+   "type": "Limitation",
+   "label": {
+    "ko": "지도는 북쪽·남쪽 끝에서 가로로 늘어난다",
+    "en": "Map stretches toward the poles"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "projections",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "등장방형 지도에서는 고위도의 거리가 부풀어 가장 가까운 사람의 순위가 뒤집힌다."
+   }
+  },
+  {
+   "id": "lab:concept/great-circle",
+   "type": "Concept",
+   "label": {
+    "ko": "큰 원 (대원)",
+    "en": "Great circle"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geodesics",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "중심을 지나는 평면이 땅을 자른 원. 둥근 땅의 곧은 길(측지선)."
+   }
+  },
+  {
+   "id": "lab:concept/parallel-of-latitude",
+   "type": "Concept",
+   "label": {
+    "ko": "위도선",
+    "en": "Parallel of latitude"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "같은 위도를 잇는 작은 원. 적도가 아니면 곧은 길이 아니다."
+   }
+  },
+  {
+   "id": "lab:concept/antipode",
+   "type": "Concept",
+   "label": {
+    "ko": "대척점",
+    "en": "Antipodal point"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "행성의 정반대 쪽 점. 가장 짧은 길이 끝없이 많다."
+   }
+  },
+  {
+   "id": "lab:limitation/no-parallel-lines",
+   "type": "Limitation",
+   "label": {
+    "ko": "둥근 땅에는 평행선이 없다",
+    "en": "No parallel lines on a sphere"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "큰 원 두 개는 언제나 두 점에서 만난다. 나란히 북쪽으로 걸어도 북극에서 만난다."
+   }
+  },
+  {
+   "id": "lab:concept/spherical-excess",
+   "type": "Concept",
+   "label": {
+    "ko": "넘친 각 (구면 잉여)",
+    "en": "Spherical excess"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "curvature",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "큰 원 삼각형 세 각의 합 − 180°. 넘친 각(라디안) × R² = 삼각형 넓이(지라르 정리)."
+   }
+  },
+  {
+   "id": "lab:concept/gaussian-curvature-sign",
+   "type": "Concept",
+   "label": {
+    "ko": "휘어짐의 부호 (평평·공·안장)",
+    "en": "Sign of curvature"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "curvature",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "K = 0 평평, K > 0 공, K < 0 안장. 원 둘레가 2πr보다 짧으면 공, 길면 안장."
+   }
+  },
+  {
+   "id": "lab:concept/hyperbolic-space",
+   "type": "Concept",
+   "label": {
+    "ko": "안장 놀이터 (쌍곡 공간)",
+    "en": "Hyperbolic space"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "mentioned",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "휘어짐이 음수인 공간. 바깥으로 갈수록 원 둘레가 지수적으로 커져 갈라지는 자료를 담기 좋다."
+   }
+  },
+  {
+   "id": "lab:method/trilateration",
+   "type": "Method",
+   "label": {
+    "ko": "삼변측량",
+    "en": "Trilateration"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "coordinates",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "기준점 셋까지의 거리를 겹쳐 자리를 한 점으로 정한다. 거리 하나가 일차식 하나가 된다."
+   }
+  },
+  {
+   "id": "lab:concept/tangent-plane",
+   "type": "Concept",
+   "label": {
+    "ko": "접평면",
+    "en": "Tangent plane"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "differential-geometry",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "곡면의 한 점에 살짝 닿는 평평한 판. 그 위에서 평평한 계산으로 한 걸음 간다."
+   }
+  },
+  {
+   "id": "lab:method/retraction",
+   "type": "Method",
+   "label": {
+    "ko": "땅에 붙이기 (리트랙션)",
+    "en": "Retraction"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "differential-geometry",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "판 위로 간 점을 다시 곡면 위로 돌려놓는 계산. 공에서는 길이를 R로 맞추는 것."
+   }
+  },
+  {
+   "id": "lab:method/geodesic-step",
+   "type": "Method",
+   "label": {
+    "ko": "큰 원 걸음",
+    "en": "Geodesic (exponential-map) step"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geodesics",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "큰 원을 따라 정확히 s만큼 가는 걸음. 가장 정확하지만 계산이 조금 더 든다."
+   }
+  },
+  {
+   "id": "lab:method/riemannian-optimization",
+   "type": "Method",
+   "label": {
+    "ko": "리만 최적화",
+    "en": "Riemannian optimization"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "manifolds",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "조건이 있는 휘어진 공간 위에서 접평면 한 걸음 + 붙이기를 되풀이해 최적값을 찾는 방법."
+   }
+  },
+  {
+   "id": "lab:concept/cosine-similarity",
+   "type": "Concept",
+   "label": {
+    "ko": "코사인 유사도",
+    "en": "Cosine similarity"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "analytic-geometry",
+   "domain": [
+    "ai",
+    "geom"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "두 화살표 사이 각의 cos 값. 길이 1로 맞춘 임베딩에서는 내적과 같다."
+   }
+  },
+  {
+   "id": "lab:concept/normalized-embedding",
+   "type": "Concept",
+   "label": {
+    "ko": "길이 1 임베딩",
+    "en": "Unit-normalized embedding"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "analytic-geometry",
+   "domain": [
+    "ai",
+    "geom"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "자료를 숫자 화살표로 바꾸고 길이를 1로 맞춘 것. 둥근 공간 위의 점이 된다."
+   }
+  },
+  {
+   "id": "lab:method/pure-pursuit",
+   "type": "Method",
+   "label": {
+    "ko": "보이는 곳 쫓기 (순수 추적)",
+    "en": "Pure pursuit"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "매 걸음 도망자의 지금 자리를 큰 원으로 겨냥한다."
+   }
+  },
+  {
+   "id": "lab:method/lead-pursuit",
+   "type": "Method",
+   "label": {
+    "ko": "앞질러 가기 (예측 추적)",
+    "en": "Lead pursuit (interception)"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "도망자의 속도·방향으로 만날 수 있는 가장 빠른 곳을 계산해 그곳을 겨냥한다."
+   }
+  },
+  {
+   "id": "lab:metric/capture-time",
+   "type": "Metric",
+   "label": {
+    "ko": "잡는 데 걸린 시간",
+    "en": "Time to capture"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "2 m 안으로 다가갈 때까지 걸린 시간. 짧을수록 좋다."
+   }
+  },
+  {
+   "id": "lab:limitation/prediction-assumption",
+   "type": "Limitation",
+   "label": {
+    "ko": "예측은 '곧게 달린다'는 가정 위에 있다",
+    "en": "Prediction relies on a straight-run assumption"
+   },
+   "page": "index",
+   "anchor": "#practice",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지그재그로 달리면 앞질러 가기의 이점이 줄어든다(1.5배 속도에서 차이가 117.5초 → 23.2초)."
+   }
+  },
+  {
+   "id": "lab:concept/finite-unbounded-surface",
+   "type": "Concept",
+   "label": {
+    "ko": "끝은 없지만 넓이는 정해진 땅",
+    "en": "Finite but unbounded surface"
+   },
+   "page": "index",
+   "anchor": "#practice",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "곧게 달리면 한 바퀴 돌아온다. 같은 속도에서도 앞질러 가기로 잡을 수 있다."
+   }
+  },
+  {
+   "id": "lab:simulation/globe-positions",
+   "type": "Simulation",
+   "label": {
+    "ko": "아홉 명의 자리 행성",
+    "en": "Rotatable globe of positions"
+   },
+   "page": "index",
+   "anchor": "#lv1",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "끌어서 돌리는 행성 위 아홉 명과 위도·경도 슬라이더."
+   }
+  },
+  {
+   "id": "lab:simulation/three-distances",
+   "type": "Simulation",
+   "label": {
+    "ko": "세 가지 거리 비교",
+    "en": "Map vs chord vs great-circle"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "두 사람을 골라 지도 위 자·땅속 직선·땅 위 최단을 비교."
+   }
+  },
+  {
+   "id": "lab:simulation/parallel-vs-great-circle",
+   "type": "Simulation",
+   "label": {
+    "ko": "위도선 vs 큰 원",
+    "en": "Parallel vs great circle"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "위도·경도 차 슬라이더로 두 길의 길이와 지도 위 모양을 비교."
+   }
+  },
+  {
+   "id": "lab:simulation/triangle-and-circles",
+   "type": "Simulation",
+   "label": {
+    "ko": "삼각형 각의 합과 세 놀이터의 원",
+    "en": "Triangle sum and circle circumference"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "삼각형 크기에 따른 각의 합, 반지름에 따른 원 둘레."
+   }
+  },
+  {
+   "id": "lab:simulation/trilateration-globe",
+   "type": "Simulation",
+   "label": {
+    "ko": "거리 신호 원 겹치기",
+    "en": "Trilateration on the globe"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "신호 하나·둘·셋을 켜며 후보 자리가 원 → 두 점 → 한 점으로 줄어든다."
+   }
+  },
+  {
+   "id": "lab:simulation/tangent-steps",
+   "type": "Simulation",
+   "label": {
+    "ko": "평평한 걸음과 붙이기",
+    "en": "Tangent steps and retraction"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "평평하게만 / 붙이기 / 큰 원 걸음으로 20걸음을 비교."
+   }
+  },
+  {
+   "id": "lab:simulation/control-room",
+   "type": "Simulation",
+   "label": {
+    "ko": "북극 관제실 (실전 연습장)",
+    "en": "Polar control room"
+   },
+   "page": "index",
+   "anchor": "#practice",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "거리표·숨은 사람·쫓기 세 화면과 미션 세 개."
+   }
+  },
+  {
+   "id": "lab:analogy/string-on-globe",
+   "type": "Analogy",
+   "label": {
+    "ko": "지구본 위 팽팽한 실",
+    "en": "String stretched on a globe"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "geodesics",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지구본 위 두 점에 실을 당기면 큰 원을 따라 놓인다."
+   }
+  },
+  {
+   "id": "lab:analogy/flight-routes",
+   "type": "Analogy",
+   "label": {
+    "ko": "북쪽으로 휜 비행기 항로",
+    "en": "Curved flight routes"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "지도에서 휜 항로가 둥근 지구에서는 곧은 길이다."
+   }
+  },
+  {
+   "id": "lab:claim/gps-four-satellites",
+   "type": "Claim",
+   "label": {
+    "ko": "GPS 수신기는 위성 넷 이상으로 자리와 시계 오차를 함께 푼다",
+    "en": "GPS receivers use four or more satellites"
+   },
+   "page": "index",
+   "anchor": "#lv5",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "세 위성으로 삼변측량을 하고 네 번째 위성으로 수신기 시계 오차를 보정한다."
+   },
+   "source": [
+    {
+     "ref": "psu_geog862_nav",
+     "loc": "The Navigation Solution"
+    },
+    {
+     "ref": "wikidocs_gps_2026",
+     "loc": "핵심요약"
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/great-circle-shortest-route",
+   "type": "Claim",
+   "label": {
+    "ko": "큰 원이 가장 짧은 항로이며 실제 비행은 항로·경유점 때문에 조금 다르다",
+    "en": "Great circle is the shortest route; real flights deviate"
+   },
+   "page": "index",
+   "anchor": "#lv3",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "항공기는 큰 원을 기준으로 하되 정해진 항로와 경유점을 따른다."
+   },
+   "source": [
+    {
+     "ref": "flightradar24_great_circles",
+     "loc": ""
+    },
+    {
+     "ref": "traveller_sq24",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/poincare-embeddings",
+   "type": "Claim",
+   "label": {
+    "ko": "갈라지는 자료를 쌍곡 공간에 담으면 적은 차원으로 덜 찌그러진다",
+    "en": "Hyperbolic embeddings for hierarchies"
+   },
+   "page": "index",
+   "anchor": "#lv4",
+   "level": 3,
+   "status": "known",
+   "confidence": "medium",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "푸앵카레 임베딩 연구."
+   },
+   "source": [
+    {
+     "ref": "nickel2017poincare",
+     "loc": ""
+    }
+   ]
+  },
+  {
+   "id": "lab:claim/retraction-in-manifold-optimization",
+   "type": "Claim",
+   "label": {
+    "ko": "다양체 최적화는 접공간 걸음과 리트랙션을 쓴다",
+    "en": "Manifold optimization uses retractions"
+   },
+   "page": "index",
+   "anchor": "#lv6",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "Absil 외(2008)의 교과서적 틀."
+   },
+   "source": [
+    {
+     "ref": "absil2008optimization",
+     "loc": "4장"
+    }
+   ]
+  },
+  {
+   "id": "lab:question/nearest-by-map",
+   "type": "Question",
+   "label": {
+    "ko": "평평한 지도로 고른 '가장 가까운 사람'은 맞을까?",
+    "en": "Is the nearest person by map correct?"
+   },
+   "page": "index",
+   "anchor": "#lv2",
+   "level": 1,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "아니다. 시아에게 지도로는 X2(105.1 m), 실제로는 X1(78.5 m)."
+   }
+  },
+  {
+   "id": "lab:question/catch-moving-runner",
+   "type": "Question",
+   "label": {
+    "ko": "달리는 X3, 누가 먼저 잡을까?",
+    "en": "Who catches the moving runner first?"
+   },
+   "page": "index",
+   "anchor": "#duel",
+   "level": 2,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "같은 조건에서 앞질러 가기 139.8초, 보이는 곳 쫓기 257.3초."
+   }
+  },
+  {
+   "id": "lab:question/equal-speed-capture",
+   "type": "Question",
+   "label": {
+    "ko": "같은 속도로도 잡을 수 있을까?",
+    "en": "Capture at equal speed?"
+   },
+   "page": "index",
+   "anchor": "#practice",
+   "level": 3,
+   "status": "known",
+   "confidence": "high",
+   "coverage": "explained",
+   "family": "non-euclidean",
+   "domain": [
+    "geom",
+    "ai"
+   ],
+   "match": [],
+   "definition": {
+    "ko": "평평한 땅이면 못 잡지만 둥근 땅에서는 앞질러 가기로 잡는다(183.6초)."
+   }
+  }
+ ],
+ "edges": [
+  {
+   "s": "lab:concept/latitude-longitude",
+   "p": "lab:broader",
+   "o": "lab:topic/coordinates",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-to-cartesian",
+   "p": "lab:broader",
+   "o": "lab:topic/coordinates",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/latitude-longitude",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/spherical-to-cartesian",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/latitude-longitude",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/pole-longitude",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-to-cartesian",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/globe-positions",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-to-cartesian",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/central-angle",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/central-angle",
+   "p": "lab:broader",
+   "o": "lab:topic/distance-angle",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/spherical-law-of-cosines",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/central-angle",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/spherical-law-of-cosines",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/spherical-law-of-cosines",
+   "p": "lab:solves",
+   "o": "lab:concept/great-circle-distance",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/chord-distance",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/great-circle-distance",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/chord-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/distance-angle",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/equirectangular-map-distance",
+   "p": "lab:broader",
+   "o": "lab:topic/projections",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/equirectangular-map-distance",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/map-stretch",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/map-stretch",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/great-circle-distance",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/pole-longitude",
+   "p": "lab:raises",
+   "o": "lab:question/nearest-by-map",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/equirectangular-map-distance",
+   "p": "lab:raises",
+   "o": "lab:question/nearest-by-map",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle-distance",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/three-distances",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle-distance",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/parallel-of-latitude",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/parallel-of-latitude",
+   "p": "lab:broader",
+   "o": "lab:topic/coordinates",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/antipode",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/parallel-vs-great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/string-on-globe",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:analogy/flight-routes",
+   "p": "lab:analogyOf",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/great-circle-shortest-route",
+   "p": "lab:supports",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/no-parallel-lines",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/no-parallel-lines",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/no-parallel-lines",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/spherical-excess",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-excess",
+   "p": "lab:broader",
+   "o": "lab:topic/curvature",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/gaussian-curvature-sign",
+   "p": "lab:broader",
+   "o": "lab:topic/curvature",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/spherical-excess",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/gaussian-curvature-sign",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hyperbolic-space",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/hyperbolic-space",
+   "p": "lab:contrastsWith",
+   "o": "lab:concept/great-circle",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/poincare-embeddings",
+   "p": "lab:supports",
+   "o": "lab:concept/hyperbolic-space",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/gaussian-curvature-sign",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/triangle-and-circles",
+   "anchor": "#lv4",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/great-circle-distance",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/trilateration",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/trilateration",
+   "p": "lab:broader",
+   "o": "lab:topic/coordinates",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/trilateration",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/trilateration-globe",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/gps-four-satellites",
+   "p": "lab:supports",
+   "o": "lab:method/trilateration",
+   "anchor": "#lv5",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/tangent-plane",
+   "p": "lab:broader",
+   "o": "lab:topic/tangent-space",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/tangent-plane",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/retraction",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/retraction",
+   "p": "lab:partOf",
+   "o": "lab:method/riemannian-optimization",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/geodesic-step",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/retraction",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/geodesic-step",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-optimization",
+   "p": "lab:broader",
+   "o": "lab:topic/manifold",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:claim/retraction-in-manifold-optimization",
+   "p": "lab:supports",
+   "o": "lab:method/retraction",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/retraction",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/tangent-steps",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/normalized-embedding",
+   "p": "lab:broader",
+   "o": "lab:topic/high-dim-geometry",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/cosine-similarity",
+   "p": "lab:broader",
+   "o": "lab:topic/vectors-geometry",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/central-angle",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cosine-similarity",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/normalized-embedding",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:concept/cosine-similarity",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/riemannian-optimization",
+   "p": "lab:solves",
+   "o": "lab:concept/normalized-embedding",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/pure-pursuit",
+   "p": "lab:contrastsWith",
+   "o": "lab:method/lead-pursuit",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/pure-pursuit",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/capture-time",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lead-pursuit",
+   "p": "lab:evaluatedBy",
+   "o": "lab:metric/capture-time",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/geodesic-step",
+   "p": "lab:prerequisiteOf",
+   "o": "lab:method/lead-pursuit",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lead-pursuit",
+   "p": "lab:hasLimitation",
+   "o": "lab:limitation/prediction-assumption",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/catch-moving-runner",
+   "p": "lab:addressedBy",
+   "o": "lab:method/lead-pursuit",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/geodesic-step",
+   "p": "lab:raises",
+   "o": "lab:question/catch-moving-runner",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/finite-unbounded-surface",
+   "p": "lab:broader",
+   "o": "lab:topic/non-euclidean-geometry",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:question/equal-speed-capture",
+   "p": "lab:addressedBy",
+   "o": "lab:concept/finite-unbounded-surface",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:simulation/control-room",
+   "p": "lab:raises",
+   "o": "lab:question/equal-speed-capture",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lead-pursuit",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/control-room",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/trilateration",
+   "p": "lab:demonstratedBy",
+   "o": "lab:simulation/control-room",
+   "anchor": "#practice",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:concept/antipode",
+   "p": "lab:relatedTo",
+   "o": "lab:concept/finite-unbounded-surface",
+   "anchor": "#lv3",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/pole-longitude",
+   "p": "lab:broader",
+   "o": "lab:topic/coordinates",
+   "anchor": "#lv1",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/map-stretch",
+   "p": "lab:broader",
+   "o": "lab:topic/projections",
+   "anchor": "#lv2",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/retraction",
+   "p": "lab:broader",
+   "o": "lab:topic/tangent-space",
+   "anchor": "#lv6",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/pure-pursuit",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:method/lead-pursuit",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#duel",
+   "confidence": "high"
+  },
+  {
+   "s": "lab:limitation/prediction-assumption",
+   "p": "lab:broader",
+   "o": "lab:topic/geodesics",
+   "anchor": "#practice",
+   "confidence": "high"
+  }
+ ]
+}

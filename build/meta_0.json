@@ -1,0 +1,44 @@
+{
+ "title": "구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기",
+ "series": "구슬 행성 술래잡기",
+ "number": "1",
+ "creator": [
+  {
+   "name": "안상선",
+   "role": "author",
+   "affiliation": "(주)M-Robo"
+  }
+ ],
+ "contributor": [
+  {
+   "name": "AI 보조 제작",
+   "role": "assistant"
+  }
+ ],
+ "date": "2026-12-03",
+ "version": "1.0",
+ "language": [
+  "ko"
+ ],
+ "license": "",
+ "url": "https://adminmrobo.github.io/sphere_tag_lab/",
+ "domain": [
+  "geom",
+  "ai"
+ ],
+ "about": [
+  "lab:concept/great-circle-distance",
+  "lab:concept/great-circle",
+  "lab:concept/spherical-excess",
+  "lab:method/trilateration",
+  "lab:method/retraction",
+  "lab:method/lead-pursuit"
+ ],
+ "basedOn": [
+  "user_infographics_noneuclid"
+ ],
+ "educationalLevel": "입문",
+ "learningResourceType": "interactive explainer",
+ "registry": "KG_00_registry 0.2",
+ "suggestedCitation": "안상선 (2026). 구슬 행성 술래잡기 — 둥근 땅에서 가장 짧은 길 찾기. v1.0."
+}

@@ -1,0 +1,352 @@
+[
+ {
+  "id": "user_infographics_noneuclid",
+  "type": "graphic",
+  "title": "The Convergence of Geometry and Computation (인포그래픽 20장)",
+  "author": [
+   {
+    "literal": "작성자 미확인"
+   }
+  ],
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/user_infographics_noneuclid",
+   "role": "primary",
+   "supports": [
+    "lab:concept/great-circle",
+    "lab:concept/spherical-excess",
+    "lab:method/trilateration",
+    "lab:method/retraction",
+    "lab:concept/hyperbolic-space"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "url": false
+   },
+   "checkedBy": "사용자 제공 이미지에서 옮김. 작성자·원 게시물 주소 받지 못함",
+   "note": "주제 순서와 아이디어만 참고. 그림·숫자는 새로 만듦. 틀린 곳은 정리 섹션 대응표에 표시"
+  }
+ },
+ {
+  "id": "weisstein_mathworld_greatcircle",
+  "type": "webpage",
+  "title": "Great Circle; Spherical Excess; Girard's Spherical Excess Formula",
+  "author": [
+   {
+    "family": "Weisstein",
+    "given": "Eric W."
+   }
+  ],
+  "container-title": "MathWorld — A Wolfram Web Resource",
+  "lab": {
+   "work": "lab:work/weisstein_mathworld_greatcircle",
+   "role": "background",
+   "supports": [
+    "lab:concept/great-circle-distance",
+    "lab:concept/spherical-excess"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": false
+   },
+   "checkedBy": "표준 공식 확인용 표기. 페이지 열람 대조는 하지 않음"
+  }
+ },
+ {
+  "id": "flightradar24_great_circles",
+  "type": "webpage",
+  "title": "Flight Paths and Great Circles – Why Are Great Circles the Shortest Flight Path?",
+  "author": [
+   {
+    "literal": "Flightradar24"
+   }
+  ],
+  "URL": "https://www.flightradar24.com/blog/aviation-explainer-series/flight-paths-and-great-circles-why-are-great-circles-the-shortest-flight-path/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/flightradar24_great_circles",
+   "role": "data",
+   "supports": [
+    "lab:claim/great-circle-shortest-route"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": true
+   },
+   "checkedBy": "웹 검색 결과 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "traveller_sq24",
+  "type": "article-newspaper",
+  "title": "Why are Great Circle routes the shortest flight path? Singapore Airlines' Singapore to New York flight explained",
+  "container-title": "Traveller",
+  "author": [
+   {
+    "literal": "Traveller"
+   }
+  ],
+  "URL": "https://www.traveller.com.au/why-are-great-circle-routes-the-shortest-flight-path-singapore-airlines-singapore-to-new-york-flight-explained-h25ym7",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/traveller_sq24",
+   "role": "data",
+   "supports": [
+    "lab:claim/great-circle-shortest-route"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": false,
+    "year": false,
+    "url": true
+   },
+   "checkedBy": "웹 검색 결과 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "psu_geog862_nav",
+  "type": "webpage",
+  "title": "The Navigation Solution",
+  "container-title": "GEOG 862: GPS and GNSS for Geospatial Professionals, Penn State",
+  "author": [
+   {
+    "literal": "Penn State College of Earth and Mineral Sciences"
+   }
+  ],
+  "URL": "https://courses.ems.psu.edu/geog862/node/1724",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/psu_geog862_nav",
+   "role": "data",
+   "supports": [
+    "lab:claim/gps-four-satellites"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": false,
+    "url": true
+   },
+   "checkedBy": "웹 검색 결과 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "wikidocs_gps_2026",
+  "type": "post-weblog",
+  "title": "GPS는 어떻게 내 위치를 아는가: 시간을 거리로 바꾸는 기술",
+  "container-title": "위키독스 블로그",
+  "author": [
+   {
+    "literal": "jaehong"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2026,
+     4,
+     24
+    ]
+   ]
+  },
+  "URL": "https://wikidocs.net/blog/@jaehong/12254/",
+  "accessed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     3
+    ]
+   ]
+  },
+  "lab": {
+   "work": "lab:work/wikidocs_gps_2026",
+   "role": "data",
+   "supports": [
+    "lab:claim/gps-four-satellites"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "url": true
+   },
+   "checkedBy": "웹 검색 결과 확인 (2026-12-03)"
+  }
+ },
+ {
+  "id": "nickel2017poincare",
+  "type": "paper-conference",
+  "title": "Poincaré Embeddings for Learning Hierarchical Representations",
+  "author": [
+   {
+    "family": "Nickel",
+    "given": "Maximilian"
+   },
+   {
+    "family": "Kiela",
+    "given": "Douwe"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2017
+    ]
+   ]
+  },
+  "container-title": "Advances in Neural Information Processing Systems 30 (NeurIPS 2017)",
+  "lab": {
+   "work": "lab:work/nickel2017poincare",
+   "role": "background",
+   "supports": [
+    "lab:claim/poincare-embeddings"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "doi": false,
+    "pages": false
+   },
+   "checkedBy": "서지 정보 (DOI·쪽 미확인)"
+  }
+ },
+ {
+  "id": "absil2008optimization",
+  "type": "book",
+  "title": "Optimization Algorithms on Matrix Manifolds",
+  "author": [
+   {
+    "family": "Absil",
+    "given": "P.-A."
+   },
+   {
+    "family": "Mahony",
+    "given": "R."
+   },
+   {
+    "family": "Sepulchre",
+    "given": "R."
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2008
+    ]
+   ]
+  },
+  "publisher": "Princeton University Press",
+  "lab": {
+   "work": "lab:work/absil2008optimization",
+   "role": "background",
+   "supports": [
+    "lab:claim/retraction-in-manifold-optimization"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "doi": false,
+    "pages": false
+   },
+   "checkedBy": "서지 정보 (쪽 미확인)"
+  }
+ },
+ {
+  "id": "barachant2012multiclass",
+  "type": "article-journal",
+  "title": "Multiclass Brain–Computer Interface Classification by Riemannian Geometry",
+  "author": [
+   {
+    "family": "Barachant",
+    "given": "Alexandre"
+   },
+   {
+    "family": "Bonnet",
+    "given": "Stéphane"
+   },
+   {
+    "family": "Congedo",
+    "given": "Marco"
+   },
+   {
+    "family": "Jutten",
+    "given": "Christian"
+   }
+  ],
+  "issued": {
+   "date-parts": [
+    [
+     2012
+    ]
+   ]
+  },
+  "container-title": "IEEE Transactions on Biomedical Engineering",
+  "volume": "59",
+  "issue": "4",
+  "lab": {
+   "work": "lab:work/barachant2012multiclass",
+   "role": "background",
+   "supports": [
+    "lab:method/riemannian-optimization"
+   ],
+   "locs": [],
+   "verified": {
+    "title": true,
+    "author": true,
+    "year": true,
+    "doi": false,
+    "pages": false
+   },
+   "checkedBy": "서지 정보 (DOI·쪽 미확인)"
+  }
+ }
+]
