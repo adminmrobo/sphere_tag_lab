@@ -31,6 +31,7 @@
 | `plan/` | 기획안, 구성 전·구성 후 페르소나 검사 |
 | `img/` | 표지 `cover_01.webp`(1600×900), `og_cover.png`, `thumb_01.webp` |
 | `COVER_PROMPTS_sphere_tag_lab.md` | 고해상도 픽셀 표지를 다시 받을 때 쓰는 지시문 |
+| `gpt/` | ChatGPT 이미지용 요청 꾸러미: 그림 24장(이야기 장면 · 3D 좌표 일러스트 6 · 3D 추적 일러스트 4 · 실험실), 대화 8개 붙여 넣기 파일, 체크리스트 (`build/make_gpt_pack.py`로 생성) |
 | `genspark/GENSPARK_요청서_sphere_tag_lab.md` | Genspark 그림 요청서: 표지 1 + 장면 8, 대화 4개, 저장 이름 체크리스트 |
 | `IMG_spec_sphere_tag_lab.md`, `cover_manifest.json` | 이미지 명세서, 표지 현황판용 목록 |
 

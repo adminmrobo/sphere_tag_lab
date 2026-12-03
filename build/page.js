@@ -339,8 +339,8 @@ var DR=duelRun();$('#kd').textContent=fmt(DR.pure.t,1)+'초 vs '+fmt(DR.lead.t,1
         [['moa','moa_e09','막대 셋이 동시에 줄어드는 쪽으로 조금씩 옮겨 볼게요.'],['robo','robo_e16','하루한테 맡기면 한 번에 끝나. 그래도 먼저 손으로 해 봐야 고마운 줄 알지!']]);}
     else{if(!RES)runSim();var me=RES.me,ot=RES.other;$('#x7').innerHTML='';if(touched.run&&RUN.vr===1&&RUN.ev!=='zig'&&me.caught)PASS.m3=true;
       minis([[RUN.strat==='lead'?'g':'r','나의 결과',me.caught?fmt(me.t,1)+'초에 잡음':'600초 안에 못 잡음',1],['m','다른 겨냥이었다면',ot.caught?fmt(ot.t,1)+'초':'못 잡음',1],['a','차이',me.caught&&ot.caught?fmt(Math.abs(me.t-ot.t),1)+'초':'—'],['r','설정',fmt(RUN.vr,1)+'배 · '+{side:'옆으로 곧게',away:'멀어지게 곧게',zig:'지그재그'}[RUN.ev],1]]);
-      var L=[];if(RUN.vr===1&&RUN.strat==='pure'&&RUN.ev!=='zig')L=[['fly','fly_e04','같은 속도로 뒤만 쫓으면 거리가 안 줄어. 평평한 땅이면 여기서 끝이지.'],['doc','doc_e09','그런데 여기는 둥근 땅이에요. X3가 곧게 달리면 큰 원을 따라 한 바퀴 돌아옵니다. 앞질러 가기로 바꿔 보세요.']];
-      else if(RUN.vr===1&&me.caught&&RUN.ev!=='zig')L=[['asst','asst_e24','같은 속도인데 잡았어요! X3가 큰 원을 따라 돌아오는 길목으로 미리 갔어요.'],['doc','doc_e16','끝은 없지만 넓이는 정해진 땅이라 가능한 일입니다. 평평한 땅이었다면 같은 속도로는 못 잡아요.']];
+      var L=[];if(RUN.vr===1&&RUN.strat==='pure'&&RUN.ev!=='zig')L=[['fly','fly_e04','같은 속도로 뒤만 쫓으면 거리가 안 줄어. 평평한 땅이면 여기서 끝이지.'],['doc','doc_e09','그런데 여기는 둥근 땅이에요. X3가 큰 원을 따라 곧게 달리면 멀어지기만 할 수 없고, 언젠가 다시 이쪽으로 다가옵니다. 멀어지게 달리면 정반대 점(대척점)을 지나 돌아오죠. 앞질러 가기로 바꿔 보세요.']];
+      else if(RUN.vr===1&&me.caught&&RUN.ev!=='zig')L=[['asst','asst_e24','같은 속도인데 잡았어요! X3가 큰 원을 따라 다시 다가오는 길목으로 미리 갔어요.'],['doc','doc_e16','끝은 없지만 넓이는 정해진 땅이라 가능한 일입니다. 평평한 땅이었다면 같은 속도로는 못 잡아요.']];
       else if(RUN.ev==='zig')L=[['fly','fly_e10','지그재그면 예측이 자꾸 빗나가. 앞질러 가기의 이점이 '+(me.caught&&ot.caught?fmt(Math.abs(me.t-ot.t),1)+'초':'')+'로 줄었지?'],['robo','robo_e15','…예측은 "곧게 달린다"는 가정에 투자한 거였구나. 가정이 깨지면 수익도 준다.']];
       else L=[['robo','robo_e12','앞질러 가기면 늘 이긴다! 예측에 올인!'],['fly','fly_e09','속도를 2.0배로 올려 봐. 차이가 커져, 줄어?'],['asst','asst_e10','지금 설정에서 나는 '+(me.caught?fmt(me.t,1)+'초':'못 잡음')+', 다른 겨냥은 '+(ot.caught?fmt(ot.t,1)+'초':'못 잡음')+'예요.']];
       says(L);}

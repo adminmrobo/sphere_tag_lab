@@ -1,0 +1,9 @@
+# 고칠 때 (같은 대화에서 붙여 넣기)
+- 공통: Same characters, same 16-bit pixel-art style and composition. Change only: {고칠 점}. Still pixel art, still no text.
+- 큰 네모 블록(해상도 낮은 픽셀)일 때: Render natively at high resolution with small, dense pixels; do not upscale a small image.
+- 글자·숫자가 들어갔을 때: Remove every letter, number and symbol from monitors, maps, signs and diagrams. Keep everything else the same.
+- 매끈한 애니 그림체가 됐을 때: Redraw as strict 16-bit RPG pixel art with visible small pixels, bold dark outline and 2–3 tone shading; same composition.
+- 주판봇이 흰 둥근 로봇일 때: The robot must be a boxy beige CRT monitor with a dark green screen face, gray segmented arms and tank treads, exactly like reference 04.
+- 박사·하루·시아·모아 좌우가 바뀌었을 때: Do not mirror this character; keep hair streaks and ribbons on the same side as the reference.
+- 축 색이 섞였을 때: x axis red, y axis green, z axis blue, all from the planet's center; great circle green; flat-map ruler red dashed.
+- 미공개 셋이 무섭게 나올 때: Make X1, X2, X3 cute: solid navy silhouettes, round white dot eyes, pink blush, soft purple rim light.

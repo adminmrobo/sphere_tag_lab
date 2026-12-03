@@ -1,0 +1,54 @@
+# 대화 2 — 큰 그림·대결 와이드 (16:9 띠)
+# 함께 올릴 참고 그림: ref 01~11 + 받은 표지
+# 그림 2장: map_overview, duel_wide
+
+이 대화에서는 웹페이지 「구슬 행성 술래잡기」에 넣을 그림을 차례로 만든다.
+- 첨부한 참고 그림의 캐릭터(박사, 조수 하루, 초파리 연구원, 주판봇, 인턴 시아, 인턴 모아, 미공개 X1·X2·X3)를 같은 얼굴·머리색·옷으로 그린다.
+- 12번 이후 참고 그림(행성 좌표 화면 캡처)은 구도·선 색만 참고하고, 그 안의 글자와 숫자는 따라 그리지 않는다.
+- 그림체는 반드시 16비트 RPG풍 픽셀아트(작고 촘촘한 픽셀). 그림 안에 글자·숫자·기호를 절대 넣지 않는다.
+- 한 번에 한 장씩. 내가 "다음"이라고 하면 아래 목록의 다음 그림을 만든다.
+아래 영어 프롬프트를 그대로 써 줘.
+
+[map_overview] 큰 그림 — 여섯 단계 놀이 지도
+Create one image.
+Output: landscape 1536x1024. Keep everything important inside the central 16:9 band (top and bottom 8% may be cropped later).
+
+ART STYLE (required for every image): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (each art pixel about 2 screen pixels at 1600 px width — NOT a small image blown up into big square blocks). Rich detail in faces, hair, hands, clothes and props. Bold dark outline, 2–3 tone shading, small highlights. No smooth gradients, no painterly, vector, watercolor, anime-cel or 3D-render look.
+WORLD: "Marble Planet" — a small pale-blue planet only about 200 meters across, like a round playground floating in a bright sky, covered with a soft latitude-longitude grid drawn like chalk lines. A tiny white control tower with a pink flag stands on its north pole. Bright, cheerful daytime; white and pale-blue palette with lavender, mint, pink and amber accents.
+COLOR CODE (keep it consistent in every image): x axis = red arrow, y axis = green arrow, z axis = blue arrow, all starting from the planet's center. Shortest path on the planet (great circle) = glowing green line. Flat-map ruler line = red dashed line. Same-latitude path = yellow dotted line. Straight line through the ground (chord) = purple dashed line. Chaser's trail = the chaser's own color. Runner's trail = dark navy dotted line.
+CHARACTERS (match the uploaded reference images exactly, drawn in this pixel style; height order: scientist ≥ pink-haired girl > robot > fruit fly):
+- DOCTOR: chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie (referee and teacher)
+- HARU: girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans (the calculating assistant in the control tower)
+- FLY: anthropomorphic fruit fly researcher, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings (the doubter)
+- ROBO: boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus (the confident fast calculator)
+- SIA: calm girl maid intern, long straight jet-black hair with side-swept bangs, no headdress, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron (the first chaser, "it" in tag)
+- MOA: gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt (the chaser's helper)
+- X1, X2, X3: cute solid dark navy-black silhouettes with a thin purple rim light, two round white dot eyes, pink blush pixels, never scary. X1 has a pink ribbon on a side ponytail, X2 a beret and teal-glinting glasses, X3 a cat-ear hood and a small yellow bell (the hiders/runners)
+Do not mirror DOCTOR, HARU, SIA, MOA (their hair streaks and ribbon stay on the same side as the references).
+
+SCENE: A board-game style overview of the whole adventure on Marble Planet, seen from above at an angle: six small stations placed around the planet connected by a winding green path. Station 1: a pin with three thin red, green and blue rays from the planet's center. Station 2: a string pulled taut between two pins. Station 3: a green arc bending over the pole next to a yellow dotted circle. Station 4: three ropes forming a fat triangle. Station 5: three glowing rings crossing over a cave. Station 6: a transparent flat board touching the planet with footprints lifting off. Each station has one or two small characters acting it out (HARU, SIA, MOA, DOCTOR, ROBO, FLY, X1-X3 spread across stations). Wordless, like a cheerful game map.
+
+HARD RULES: absolutely no text, no letters, no numbers, no symbols, no labels, no speech-bubble text, no watermark, no logo anywhere in the image (monitors, signs, maps and diagrams stay wordless — captions are added later on the web page). No weapons, no blood, no scary mood, no real brands or flags. Keep every face and hand away from the edges; keep the bottom-left corner plain and simple.
+
+----------
+
+[duel_wide] 대결 와이드 — 두 추적 전략
+Create one image.
+Output: landscape 1536x1024. Keep everything important inside the central 16:9 band (top and bottom 8% may be cropped later).
+
+ART STYLE (required for every image): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (each art pixel about 2 screen pixels at 1600 px width — NOT a small image blown up into big square blocks). Rich detail in faces, hair, hands, clothes and props. Bold dark outline, 2–3 tone shading, small highlights. No smooth gradients, no painterly, vector, watercolor, anime-cel or 3D-render look.
+WORLD: "Marble Planet" — a small pale-blue planet only about 200 meters across, like a round playground floating in a bright sky, covered with a soft latitude-longitude grid drawn like chalk lines. A tiny white control tower with a pink flag stands on its north pole. Bright, cheerful daytime; white and pale-blue palette with lavender, mint, pink and amber accents.
+COLOR CODE (keep it consistent in every image): x axis = red arrow, y axis = green arrow, z axis = blue arrow, all starting from the planet's center. Shortest path on the planet (great circle) = glowing green line. Flat-map ruler line = red dashed line. Same-latitude path = yellow dotted line. Straight line through the ground (chord) = purple dashed line. Chaser's trail = the chaser's own color. Runner's trail = dark navy dotted line.
+CHARACTERS (match the uploaded reference images exactly, drawn in this pixel style; height order: scientist ≥ pink-haired girl > robot > fruit fly):
+- DOCTOR: chibi scientist, thin teal rectangular glasses, spiky black hair with one white streak, small ponytail at the back, white lab coat over black vest and tie (referee and teacher)
+- HARU: girl researcher, long pink hair with two round buns and a navy streak, blue eyes, white lab coat over lavender hoodie, jeans (the calculating assistant in the control tower)
+- FLY: anthropomorphic fruit fly researcher, black body, big red compound eyes, blue helmet with a gold stripe and pink and blue cables, white lab coat over a black vest, black gloves, transparent wings (the doubter)
+- ROBO: boxy beige retro CRT-monitor robot, dark green screen face with mint pixel eyes and mouth, short antenna topped with a red-brown abacus bead, gray segmented arms, two small tank treads, holding a wooden abacus (the confident fast calculator)
+- SIA: calm girl maid intern, long straight jet-black hair with side-swept bangs, no headdress, gray eyes, small silver drop earrings, charcoal-black long-sleeved maid dress, large gray bow, long white frilled apron (the first chaser, "it" in tag)
+- MOA: gentle girl maid intern, long ash-beige wavy hair, white frilled maid headband with a ribbon over the left ear, amber-brown eyes, red and navy plaid bow tie, camel knit cardigan, white frilled apron, black skirt (the chaser's helper)
+- X1, X2, X3: cute solid dark navy-black silhouettes with a thin purple rim light, two round white dot eyes, pink blush pixels, never scary. X1 has a pink ribbon on a side ponytail, X2 a beret and teal-glinting glasses, X3 a cat-ear hood and a small yellow bell (the hiders/runners)
+Do not mirror DOCTOR, HARU, SIA, MOA (their hair streaks and ribbon stay on the same side as the references).
+
+SCENE: Wide action scene on Marble Planet seen from space, the whole sphere visible with its grid and faint red, green, blue axes through the center. Two copies of X3 run east along the same glowing green great circle, leaving navy dotted trails. FLY sprints from the upper-left directly toward where the runner is now, its pink-red trail curving behind the runner (a pursuit curve). ROBO rolls on its treads along a straight green arc toward a glowing amber target mark ahead of the runner, guided by a thin dotted beam from HARU's north-pole tower. DOCTOR holds a referee flag at the side, MOA cheers. Both chasers look equally confident; nobody has won yet.
+
+HARD RULES: absolutely no text, no letters, no numbers, no symbols, no labels, no speech-bubble text, no watermark, no logo anywhere in the image (monitors, signs, maps and diagrams stay wordless — captions are added later on the web page). No weapons, no blood, no scary mood, no real brands or flags. Keep every face and hand away from the edges; keep the bottom-left corner plain and simple.

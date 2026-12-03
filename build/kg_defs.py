@@ -34,7 +34,7 @@ nodes=[
  N("lab:method/lead-pursuit","Method","앞질러 가기 (예측 추적)","Lead pursuit (interception)","#duel",3,"도망자의 속도·방향으로 만날 수 있는 가장 빠른 곳을 계산해 그곳을 겨냥한다."),
  N("lab:metric/capture-time","Metric","잡는 데 걸린 시간","Time to capture","#duel",2,"2 m 안으로 다가갈 때까지 걸린 시간. 짧을수록 좋다."),
  N("lab:limitation/prediction-assumption","Limitation","예측은 '곧게 달린다'는 가정 위에 있다","Prediction relies on a straight-run assumption","#practice",3,"지그재그로 달리면 앞질러 가기의 이점이 줄어든다(1.5배 속도에서 차이가 117.5초 → 23.2초)."),
- N("lab:concept/finite-unbounded-surface","Concept","끝은 없지만 넓이는 정해진 땅","Finite but unbounded surface","#practice",3,"곧게 달리면 한 바퀴 돌아온다. 같은 속도에서도 앞질러 가기로 잡을 수 있다."),
+ N("lab:concept/finite-unbounded-surface","Concept","끝은 없지만 넓이는 정해진 땅","Finite but unbounded surface","#practice",3,"큰 원을 따라 곧게 달려도 멀어지기만 할 수 없다(대척점을 지나면 다시 다가온다). 그래서 같은 속도에서도 앞질러 가기로 잡을 수 있다."),
  N("lab:simulation/globe-positions","Simulation","아홉 명의 자리 행성","Rotatable globe of positions","#lv1",1,"끌어서 돌리는 행성 위 아홉 명과 위도·경도 슬라이더."),
  N("lab:simulation/three-distances","Simulation","세 가지 거리 비교","Map vs chord vs great-circle","#lv2",1,"두 사람을 골라 지도 위 자·땅속 직선·땅 위 최단을 비교."),
  N("lab:simulation/parallel-vs-great-circle","Simulation","위도선 vs 큰 원","Parallel vs great circle","#lv3",2,"위도·경도 차 슬라이더로 두 길의 길이와 지도 위 모양을 비교."),
