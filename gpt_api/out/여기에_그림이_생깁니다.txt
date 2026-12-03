@@ -1,0 +1,1 @@
+python gpt_images.py . 를 실행하면 이 폴더에 <키>.webp 그림이 생깁니다. 다 되면 이 out 폴더를 zip으로 묶어 보내 주세요.

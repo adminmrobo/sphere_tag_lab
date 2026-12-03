@@ -2,9 +2,9 @@
 # python3 build/make_gpt_pack.py <참고 그림 폴더> <zip 출력 경로>
 import os,sys,zipfile,csv,io
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REF=sys.argv[1] if len(sys.argv)>1 else '/tmp/gpt/ref'
-ZIP=sys.argv[2] if len(sys.argv)>2 else os.path.join(ROOT,'..','sphere_tag_lab_gpt_pack.zip')
-OUT=os.path.join(ROOT,'gpt');os.makedirs(os.path.join(OUT,'prompts'),exist_ok=True)
+REF=sys.argv[1] if len(sys.argv)>1 and __name__=='__main__' else '/tmp/gpt/ref'
+ZIP=sys.argv[2] if len(sys.argv)>2 and __name__=='__main__' else os.path.join(ROOT,'..','sphere_tag_lab_gpt_pack.zip')
+OUT=os.path.join(ROOT,'gpt')
 
 STYLE="""ART STYLE (required for every image): 16-bit RPG style pixel art rendered natively at high resolution with small, dense pixels (each art pixel about 2 screen pixels at 1600 px width — NOT a small image blown up into big square blocks). Rich detail in faces, hair, hands, clothes and props. Bold dark outline, 2–3 tone shading, small highlights. No smooth gradients, no painterly, vector, watercolor, anime-cel or 3D-render look.
 WORLD: "Marble Planet" — a small pale-blue planet only about 200 meters across, like a round playground floating in a bright sky, covered with a soft latitude-longitude grid drawn like chalk lines. A tiny white control tower with a pink flag stands on its north pole. Bright, cheerful daytime; white and pale-blue palette with lavender, mint, pink and amber accents.
@@ -109,54 +109,58 @@ INTRO="""이 대화에서는 웹페이지 「구슬 행성 술래잡기」에 �
 - 한 번에 한 장씩. 내가 "다음"이라고 하면 아래 목록의 다음 그림을 만든다.
 아래 영어 프롬프트를 그대로 써 줘.
 """
-os.makedirs(os.path.join(OUT,'prompts'),exist_ok=True)
-files=[]
-for c,(name,refs) in CHATS.items():
-    items=[i for i in IMGS if i[1]==c]
-    body=f"# 대화 {c} — {name}\n# 함께 올릴 참고 그림: ref {refs}\n# 그림 {len(items)}장: "+', '.join(i[0] for i in items)+"\n\n"+INTRO+"\n"+"\n----------\n\n".join(prompt(i) for i in items)
-    fn=f"prompts/대화{c}_{name.replace(':','x').replace(' ','_').replace('(','').replace(')','').replace('·','_').replace('/','_')}.txt"
-    open(os.path.join(OUT,fn),'w').write(body);files.append(fn)
-FIX="""# 고칠 때 (같은 대화에서 붙여 넣기)
-- 공통: Same characters, same 16-bit pixel-art style and composition. Change only: {고칠 점}. Still pixel art, still no text.
-- 큰 네모 블록(해상도 낮은 픽셀)일 때: Render natively at high resolution with small, dense pixels; do not upscale a small image.
-- 글자·숫자가 들어갔을 때: Remove every letter, number and symbol from monitors, maps, signs and diagrams. Keep everything else the same.
-- 매끈한 애니 그림체가 됐을 때: Redraw as strict 16-bit RPG pixel art with visible small pixels, bold dark outline and 2–3 tone shading; same composition.
-- 주판봇이 흰 둥근 로봇일 때: The robot must be a boxy beige CRT monitor with a dark green screen face, gray segmented arms and tank treads, exactly like reference 04.
-- 박사·하루·시아·모아 좌우가 바뀌었을 때: Do not mirror this character; keep hair streaks and ribbons on the same side as the reference.
-- 축 색이 섞였을 때: x axis red, y axis green, z axis blue, all from the planet's center; great circle green; flat-map ruler red dashed.
-- 미공개 셋이 무섭게 나올 때: Make X1, X2, X3 cute: solid navy silhouettes, round white dot eyes, pink blush, soft purple rim light.
-"""
-open(os.path.join(OUT,'prompts','고칠때_문장.txt'),'w').write(FIX)
-# 체크리스트
-buf=io.StringIO();w=csv.writer(buf);w.writerow(['완료','대화','저장 이름','비율','제목','쓰는 곳','대체 글(alt)'])
-for k,c,ar,t,use,en,ko in IMGS:w.writerow(['',c,k+'.png',ar,t,use,ko])
-open(os.path.join(OUT,'저장이름_체크리스트.csv'),'w',encoding='utf-8-sig').write(buf.getvalue())
-# 요청서 (사람용)
-md=["# GPT 그림 요청서 — 구슬 행성 술래잡기","",
- "> ChatGPT 이미지 생성용 · 그림 %d장 · 대화 %d개 · 그림체 16비트 RPG 픽셀아트(작고 촘촘한 픽셀) · 그림 안 글자 금지"%(len(IMGS),len(CHATS)),"",
- "## 쓰는 법","1. `ref/`의 참고 그림을 대화마다 표에 적힌 번호대로 올린다.","2. `prompts/대화N_….txt`를 통째로 붙여 넣는다. 그림이 나오면 \"다음\"으로 이어 간다.",
- "3. **대화 1(표지)을 먼저** 받아 그림체를 확인한 뒤, 그 표지를 대화 2~8에 참고 그림으로 함께 올린다.",
- "4. ChatGPT 이미지는 가로 1536×1024로 나온다. 16:9 그림은 위아래 8%를 잘라 쓸 수 있게 중요한 것을 가운데 띠에 두라고 적어 두었다.",
- "5. 받은 그림은 체크리스트의 이름(`cover_01.png` …)으로 저장해 대화에 올려 주면 WebP로 바꿔 페이지에 넣는다(표지 1600×900 · 220 KB 이하, 나머지 1200×800 · 180 KB 이하).","",
- "## 대화별 묶음","| 대화 | 묶음 | 그림 | 함께 올릴 참고 그림 |","|---|---|---|---|"]
-for c,(name,refs) in CHATS.items():md.append(f"| {c} | {name} | "+', '.join(i[0] for i in IMGS if i[1]==c)+f" | {refs} |")
-md+=["","## 색 약속 (모든 그림 공통)","| 뜻 | 색 |","|---|---|","| x · y · z 축 (행성 중심에서) | 빨강 · 초록 · 파랑 화살표 |","| 땅 위 최단 길 (큰 원) | 빛나는 초록 선 |","| 평평한 지도 위 자 | 빨간 점선 |","| 같은 위도 길 | 노란 점선 |","| 땅속 직선 (현) | 보라 점선 |","| 도망자 X3의 길 | 남색 점선 |",
- "","## 그림 목록","| 저장 이름 | 비율 | 제목 | 쓰는 곳 | 대체 글 |","|---|---|---|---|---|"]
-for k,c,ar,t,use,en,ko in IMGS:md.append(f"| `{k}.png` | {ar} | {t} | {use} | {ko} |")
-md+=["","## 참고 그림 (`ref/`)","| 번호 | 내용 |","|---|---|","| 01~09 | 캐릭터 기본 표정 (박사, 하루, 초파리, 주판봇, 시아, 모아, 미공개 X1·X2·X3) — 캐릭터 팩 fruitfly-lab-expressions |","| 10 | 여섯 식구 키 비율 |","| 11 | 지금 페이지의 코드 픽셀 표지 (구도 참고) |","| 12~17 | 페이지의 3D 좌표 화면 캡처 (자리 · 세 가지 거리 · 위도선 vs 큰 원 · 삼각형 · 세 원 · 떠오르는 걸음) — 구도·선 색만 참고 |","| 18~19 | 추적 화면 캡처 (대결 · 같은 속도) — 구도만 참고 |",
- "","## 받은 그림 확인표","- [ ] 작고 촘촘한 픽셀(확대하면 계단 가장자리), 굵은 외곽선, 2~3단 음영","- [ ] 글자·숫자·기호 0개 (모니터·지도·도표 포함)","- [ ] 캐릭터 얼굴·머리색·옷이 참고 그림과 같다, 박사·하루·시아·모아 좌우 그대로","- [ ] 색 약속(축 빨·초·파, 큰 원 초록, 지도 자 빨간 점선)을 지켰다","- [ ] 얼굴·손이 가장자리에서 떨어져 있고 왼쪽 아래가 비어 있다","- 어긋나면 `prompts/고칠때_문장.txt`의 문장을 같은 대화에 붙여 넣는다."]
-open(os.path.join(OUT,'GPT_요청서_sphere_tag_lab.md'),'w').write('\n'.join(md)+'\n')
-readme="""구슬 행성 술래잡기 — GPT(ChatGPT 이미지) 그림 요청 꾸러미
+def main():
+    os.makedirs(os.path.join(OUT,'prompts'),exist_ok=True)
+    files=[]
+    for c,(name,refs) in CHATS.items():
+        items=[i for i in IMGS if i[1]==c]
+        body=f"# 대화 {c} — {name}\n# 함께 올릴 참고 그림: ref {refs}\n# 그림 {len(items)}장: "+', '.join(i[0] for i in items)+"\n\n"+INTRO+"\n"+"\n----------\n\n".join(prompt(i) for i in items)
+        fn=f"prompts/대화{c}_{name.replace(':','x').replace(' ','_').replace('(','').replace(')','').replace('·','_').replace('/','_')}.txt"
+        open(os.path.join(OUT,fn),'w').write(body);files.append(fn)
+    FIX="""# 고칠 때 (같은 대화에서 붙여 넣기)
+    - 공통: Same characters, same 16-bit pixel-art style and composition. Change only: {고칠 점}. Still pixel art, still no text.
+    - 큰 네모 블록(해상도 낮은 픽셀)일 때: Render natively at high resolution with small, dense pixels; do not upscale a small image.
+    - 글자·숫자가 들어갔을 때: Remove every letter, number and symbol from monitors, maps, signs and diagrams. Keep everything else the same.
+    - 매끈한 애니 그림체가 됐을 때: Redraw as strict 16-bit RPG pixel art with visible small pixels, bold dark outline and 2–3 tone shading; same composition.
+    - 주판봇이 흰 둥근 로봇일 때: The robot must be a boxy beige CRT monitor with a dark green screen face, gray segmented arms and tank treads, exactly like reference 04.
+    - 박사·하루·시아·모아 좌우가 바뀌었을 때: Do not mirror this character; keep hair streaks and ribbons on the same side as the reference.
+    - 축 색이 섞였을 때: x axis red, y axis green, z axis blue, all from the planet's center; great circle green; flat-map ruler red dashed.
+    - 미공개 셋이 무섭게 나올 때: Make X1, X2, X3 cute: solid navy silhouettes, round white dot eyes, pink blush, soft purple rim light.
+    """
+    open(os.path.join(OUT,'prompts','고칠때_문장.txt'),'w').write(FIX)
+    # 체크리스트
+    buf=io.StringIO();w=csv.writer(buf);w.writerow(['완료','대화','저장 이름','비율','제목','쓰는 곳','대체 글(alt)'])
+    for k,c,ar,t,use,en,ko in IMGS:w.writerow(['',c,k+'.png',ar,t,use,ko])
+    open(os.path.join(OUT,'저장이름_체크리스트.csv'),'w',encoding='utf-8-sig').write(buf.getvalue())
+    # 요청서 (사람용)
+    md=["# GPT 그림 요청서 — 구슬 행성 술래잡기","",
+     "> ChatGPT 이미지 생성용 · 그림 %d장 · 대화 %d개 · 그림체 16비트 RPG 픽셀아트(작고 촘촘한 픽셀) · 그림 안 글자 금지"%(len(IMGS),len(CHATS)),"",
+     "## 쓰는 법","1. `ref/`의 참고 그림을 대화마다 표에 적힌 번호대로 올린다.","2. `prompts/대화N_….txt`를 통째로 붙여 넣는다. 그림이 나오면 \"다음\"으로 이어 간다.",
+     "3. **대화 1(표지)을 먼저** 받아 그림체를 확인한 뒤, 그 표지를 대화 2~8에 참고 그림으로 함께 올린다.",
+     "4. ChatGPT 이미지는 가로 1536×1024로 나온다. 16:9 그림은 위아래 8%를 잘라 쓸 수 있게 중요한 것을 가운데 띠에 두라고 적어 두었다.",
+     "5. 받은 그림은 체크리스트의 이름(`cover_01.png` …)으로 저장해 대화에 올려 주면 WebP로 바꿔 페이지에 넣는다(표지 1600×900 · 220 KB 이하, 나머지 1200×800 · 180 KB 이하).","",
+     "## 대화별 묶음","| 대화 | 묶음 | 그림 | 함께 올릴 참고 그림 |","|---|---|---|---|"]
+    for c,(name,refs) in CHATS.items():md.append(f"| {c} | {name} | "+', '.join(i[0] for i in IMGS if i[1]==c)+f" | {refs} |")
+    md+=["","## 색 약속 (모든 그림 공통)","| 뜻 | 색 |","|---|---|","| x · y · z 축 (행성 중심에서) | 빨강 · 초록 · 파랑 화살표 |","| 땅 위 최단 길 (큰 원) | 빛나는 초록 선 |","| 평평한 지도 위 자 | 빨간 점선 |","| 같은 위도 길 | 노란 점선 |","| 땅속 직선 (현) | 보라 점선 |","| 도망자 X3의 길 | 남색 점선 |",
+     "","## 그림 목록","| 저장 이름 | 비율 | 제목 | 쓰는 곳 | 대체 글 |","|---|---|---|---|---|"]
+    for k,c,ar,t,use,en,ko in IMGS:md.append(f"| `{k}.png` | {ar} | {t} | {use} | {ko} |")
+    md+=["","## 참고 그림 (`ref/`)","| 번호 | 내용 |","|---|---|","| 01~09 | 캐릭터 기본 표정 (박사, 하루, 초파리, 주판봇, 시아, 모아, 미공개 X1·X2·X3) — 캐릭터 팩 fruitfly-lab-expressions |","| 10 | 여섯 식구 키 비율 |","| 11 | 지금 페이지의 코드 픽셀 표지 (구도 참고) |","| 12~17 | 페이지의 3D 좌표 화면 캡처 (자리 · 세 가지 거리 · 위도선 vs 큰 원 · 삼각형 · 세 원 · 떠오르는 걸음) — 구도·선 색만 참고 |","| 18~19 | 추적 화면 캡처 (대결 · 같은 속도) — 구도만 참고 |",
+     "","## 받은 그림 확인표","- [ ] 작고 촘촘한 픽셀(확대하면 계단 가장자리), 굵은 외곽선, 2~3단 음영","- [ ] 글자·숫자·기호 0개 (모니터·지도·도표 포함)","- [ ] 캐릭터 얼굴·머리색·옷이 참고 그림과 같다, 박사·하루·시아·모아 좌우 그대로","- [ ] 색 약속(축 빨·초·파, 큰 원 초록, 지도 자 빨간 점선)을 지켰다","- [ ] 얼굴·손이 가장자리에서 떨어져 있고 왼쪽 아래가 비어 있다","- 어긋나면 `prompts/고칠때_문장.txt`의 문장을 같은 대화에 붙여 넣는다."]
+    open(os.path.join(OUT,'GPT_요청서_sphere_tag_lab.md'),'w').write('\n'.join(md)+'\n')
+    readme="""구슬 행성 술래잡기 — GPT(ChatGPT 이미지) 그림 요청 꾸러미
 
-1) GPT_요청서_sphere_tag_lab.md 를 먼저 엽니다 (대화 8개, 그림 %d장, 색 약속, 확인표).
-2) 새 ChatGPT 대화를 열고, 표에 적힌 ref 번호의 그림을 올린 뒤 prompts/대화1_….txt 를 통째로 붙여 넣습니다.
-3) 표지(대화 1)가 마음에 들면 그 표지를 함께 올려 대화 2 → 8 을 진행합니다. 한 장씩 "다음"으로 이어 가세요.
-4) 받은 그림을 저장이름_체크리스트.csv 의 이름으로 저장해 Claude 대화에 올리면 페이지에 넣어 드립니다.
-5) 그림이 어긋나면 prompts/고칠때_문장.txt 의 문장을 같은 대화에 붙여 넣습니다.
-"""%len(IMGS)
-open(os.path.join(OUT,'00_먼저_읽기.txt'),'w').write(readme)
-z=zipfile.ZipFile(ZIP,'w',zipfile.ZIP_DEFLATED)
-for base,_,fs in os.walk(OUT):
-    for f in fs:p=os.path.join(base,f);z.write(p,os.path.join('sphere_tag_lab_gpt',os.path.relpath(p,OUT)))
-for f in sorted(os.listdir(REF)):z.write(os.path.join(REF,f),os.path.join('sphere_tag_lab_gpt','ref',f))
-z.close();print(len(IMGS),'images',len(CHATS),'chats',os.path.getsize(ZIP)//1024,'KB',files)
+    1) GPT_요청서_sphere_tag_lab.md 를 먼저 엽니다 (대화 8개, 그림 %d장, 색 약속, 확인표).
+    2) 새 ChatGPT 대화를 열고, 표에 적힌 ref 번호의 그림을 올린 뒤 prompts/대화1_….txt 를 통째로 붙여 넣습니다.
+    3) 표지(대화 1)가 마음에 들면 그 표지를 함께 올려 대화 2 → 8 을 진행합니다. 한 장씩 "다음"으로 이어 가세요.
+    4) 받은 그림을 저장이름_체크리스트.csv 의 이름으로 저장해 Claude 대화에 올리면 페이지에 넣어 드립니다.
+    5) 그림이 어긋나면 prompts/고칠때_문장.txt 의 문장을 같은 대화에 붙여 넣습니다.
+    """%len(IMGS)
+    open(os.path.join(OUT,'00_먼저_읽기.txt'),'w').write(readme)
+    z=zipfile.ZipFile(ZIP,'w',zipfile.ZIP_DEFLATED)
+    for base,_,fs in os.walk(OUT):
+        for f in fs:p=os.path.join(base,f);z.write(p,os.path.join('sphere_tag_lab_gpt',os.path.relpath(p,OUT)))
+    for f in sorted(os.listdir(REF)):z.write(os.path.join(REF,f),os.path.join('sphere_tag_lab_gpt','ref',f))
+    z.close();print(len(IMGS),'images',len(CHATS),'chats',os.path.getsize(ZIP)//1024,'KB',files)
+
+if __name__=='__main__':
+    main()

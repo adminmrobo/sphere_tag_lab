@@ -1,0 +1,25 @@
+구슬 행성 술래잡기 — GPT 이미지 API 작업 꾸러미
+
+그림 24장 (표지 1 · 와이드 2 · 이야기 장면 8 · 3D 좌표 일러스트 6 · 3D 추적 일러스트 4 · 실험실·아웃트로 3). 참고 그림 19장.
+들어 있는 것: gpt_images.py(실행 파일) · jobs.jsonl(그림 24장의 지시문) · refs/(참고 그림) · out/(결과가 생기는 폴더)
+
+1) 한 번만:  pip install openai pillow
+   API 키는 환경 변수로만 넣습니다(파일·대화·저장소에 적지 않기).
+     macOS/Linux:  export OPENAI_API_KEY="키"
+     Windows(PowerShell):  $env:OPENAI_API_KEY="키"
+2) 이 zip을 푼 폴더에서:
+     python gpt_images.py . --dry-run              장수와 어림 비용 보기
+     python gpt_images.py . --only cover_01        표지 1장만 먼저 → out/cover_01.webp 확인
+     (표지가 마음에 안 들면 out/cover_01.webp를 지우고 다시 실행)
+     python gpt_images.py . --limit 5              다음 5장 시험
+     python gpt_images.py . --budget 15            나머지(15달러 넘으면 멈춤, 다시 실행하면 이어서)
+     API 없이 흐름만 시험:  python gpt_images.py . --fake --limit 3   (흰 그림이 생김 — 시험 뒤 out/ 의 흰 그림은 지우세요)
+3) 다 되면 out/ 폴더를 zip으로 묶어 보내 주세요. 파일 이름(키.webp)은 그대로 둡니다. log.csv도 함께 주시면 막힌 그림을 고쳐 드립니다.
+
+- 표지(cover_01)가 먼저 만들어지고, 나머지 23장은 그 표지를 첫 참고 그림으로 함께 보내 그림체를 맞춥니다(refs_out).
+  표지가 없거나 막히면 나머지는 '건너뜀'으로 남습니다.
+- 모델 기본값 gpt-image-2.6-flare, 품질 medium, moderation=low (앞선 꾸러미와 같음). 바꾸려면 --model, --quality.
+- 막힌 그림(moderation_blocked)은 같은 문장으로 다시 보내지 않고, 더 짧은 판(prompt_soft)으로 한 번만 더 시도합니다.
+- 3D 좌표·추적 그림에는 페이지 화면 캡처(R12~R19)를 함께 보내 구도와 선 색을 맞춥니다. 캡처 속 글자는 따라 그리지 말라고 지시문에 적어 두었습니다.
+- 크기: 16:9 그림은 1536x864, 3:2 그림은 1536x1024. 페이지에는 표지 1600×900, 나머지 1200×800 WebP로 바꿔 넣습니다.
+- refs/ 의 캐릭터 그림은 저작권자 안상선의 자료입니다. 이 zip을 공개 저장소나 다른 곳에 올리지 마세요.
