@@ -6,7 +6,8 @@
 ## 2. 필요한 그림 전체
 | 키 | 판 | 상태 | 비고 |
 |---|---|---|---|
-| cover_01 | L 16:9 | 코드 픽셀 표지 반영 (`build/make_cover.py`) | 더 세밀한 그림은 `COVER_PROMPTS_sphere_tag_lab.md`로 받기 |
+| cover_01 | L 16:9 | GPT 이미지 반영 (2026-12-03) | 대체용 코드 표지: `build/make_cover.py` |
+| 장면·3D 좌표·추적·실험실 23장 | 3:2 1200×800 / 16:9 1200×675 | GPT 이미지 반영 (2026-12-03) | `gpt_api/jobs.jsonl`, 넣기는 `build/place_images.py`, 각 140 KB 이하, loading=lazy |
 | og_cover | 1200×630 | 표지에서 자름 | 공유 미리보기 |
 | thumb_01 | 600×400 | 표지에서 자름 | 목차 카드용 |
 | 말풍선·등장인물 그림 68장 | 96px | 캐릭터 팩 재사용 (`build/sprites96.js`) | 미공개 X1~X3는 표정 9종 안에서만 |

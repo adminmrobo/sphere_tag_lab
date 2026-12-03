@@ -5,7 +5,17 @@
   "site_url": "https://adminmrobo.github.io/sphere_tag_lab/",
   "updated": "2026-12-03",
   "skill": "ai-lab-explainer-plain 1.6",
-  "characters": ["doc", "asst", "fly", "jupanbot", "sia", "moa", "x1", "x2", "x3"],
+  "characters": [
+    "doc",
+    "asst",
+    "fly",
+    "jupanbot",
+    "sia",
+    "moa",
+    "x1",
+    "x2",
+    "x3"
+  ],
   "robot": "jupanbot-v2",
   "items": [
     {
@@ -13,13 +23,347 @@
       "id": "cover_01",
       "kind": "cover",
       "status": "ok",
-      "method": "build/make_cover.py (코드로 그린 16비트 픽셀풍, 800×450 격자 → ×2 NEAREST = 1600×900 WebP)",
-      "files": ["img/cover_01.webp"],
-      "prompt_for_regeneration": "COVER_PROMPTS_sphere_tag_lab.md#cover_01"
+      "method": "GPT 이미지 API (gpt_api/gpt_images.py) → build/place_images.py, LANCZOS 1600×900 WebP",
+      "files": [
+        "img/cover_01.webp"
+      ],
+      "fallback": "build/make_cover.py (코드 픽셀 표지 — 다시 돌리면 GPT 표지를 덮어씀)"
     },
-    {"page": "index.html", "id": "og_cover", "kind": "og", "status": "ok", "source_of": "cover_01", "files": ["img/og_cover.png"]},
-    {"page": "index.html", "id": "thumb_01", "kind": "thumb", "status": "ok", "source_of": "cover_01", "files": ["img/thumb_01.webp"]}
+    {
+      "page": "index.html",
+      "id": "og_cover",
+      "kind": "og",
+      "status": "ok",
+      "source_of": "cover_01",
+      "files": [
+        "img/og_cover.png"
+      ]
+    },
+    {
+      "page": "index.html",
+      "id": "thumb_01",
+      "kind": "thumb",
+      "status": "ok",
+      "source_of": "cover_01",
+      "files": [
+        "img/thumb_01.webp"
+      ]
+    },
+    {
+      "page": "index.html",
+      "id": "map_overview",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x675",
+      "files": [
+        "img/map_overview.webp"
+      ],
+      "use": "큰 그림 섹션",
+      "alt": "구슬 행성 둘레에 여섯 정거장(자리·거리·곧은 길·휘어짐·찾기·쫓기)이 초록 길로 이어진 놀이판 지도."
+    },
+    {
+      "page": "index.html",
+      "id": "duel_wide",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x675",
+      "files": [
+        "img/duel_wide.webp"
+      ],
+      "use": "대결 섹션 위",
+      "alt": "행성 위에서 달리는 X3 둘을 초파리 연구원은 뒤따라 휘는 길로, 주판봇은 앞쪽 표시 지점으로 곧게 쫓는다. 북극 탑의 하루가 빛줄기로 표시 지점을 알려 준다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_prologue",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_prologue.webp"
+      ],
+      "use": "프롤로그 섹션",
+      "alt": "작은 셔틀이 구슬 행성 적도에 내리고, 박사가 땅의 격자선을 가리킨다. 시아는 술래 준비, X1·X2·X3는 흩어져 숨고, 주판봇은 평평한 지도를, 초파리 연구원은 둥근 땅을 만져 본다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv1",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv1.webp"
+      ],
+      "use": "① 자리",
+      "alt": "격자가 그려진 행성 위에 아홉 식구가 각자 자리에 서 있고, 노란 핀 하나에서 행성 중심으로 빨강·초록·파랑 빛줄기 세 개가 이어진다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv2",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv2.webp"
+      ],
+      "use": "② 거리",
+      "alt": "주판봇이 평평한 지도에 자를 대고, 초파리 연구원은 지구본 위에 초록 실을 당겨 북극을 넘는 짧은 길을 보여 준다. 가운데서 시아가 고개를 갸웃한다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv3",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv3.webp"
+      ],
+      "use": "③ 곧은 길",
+      "alt": "모아가 노란 위도선을 따라가려다 북극을 넘어 휘는 초록 길을 보고 놀란다. 작은 비행기가 초록 길 위를 난다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv4",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv4.webp"
+      ],
+      "use": "④ 휘어짐",
+      "alt": "하루·박사·주판봇이 초록 줄로 행성 위에 직각 세 개짜리 큰 삼각형을 만들고, 안에 갇힌 X2가 두리번거린다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv5",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv5.webp"
+      ],
+      "use": "⑤ 찾기",
+      "alt": "하루·박사·주판봇에게서 퍼진 빛의 원 세 개가 동굴 위 한 점에서 만나고, 동굴의 X3가 들킨 얼굴로 내다본다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_lv6",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_lv6.webp"
+      ],
+      "use": "⑥ 쫓기",
+      "alt": "시아가 행성에 닿은 투명한 판 위로 걸어 땅에서 조금씩 떠오르고, 하루가 분홍 빛 리본으로 시아를 다시 땅에 붙인다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_practice",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_practice.webp"
+      ],
+      "use": "실전 연습장",
+      "alt": "북극 탑 꼭대기 관제실, 글자 없는 모니터 세 개와 빈 의자 옆에서 하루가 \"이제 여러분 차례\"라고 손짓한다."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv1",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv1.webp"
+      ],
+      "use": "① 자리 패널 옆",
+      "alt": "투명한 행성과 빨강 x·초록 y·파랑 z 축, 표면의 노란 핀에서 바닥 평면과 x·y 축으로 내린 점선이 상자 모서리처럼 좌표 셋을 보여 준다."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv2",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv2.webp"
+      ],
+      "use": "② 거리 패널 옆",
+      "alt": "왼쪽 투명한 행성에서 중심 화살표 둘 사이의 각, 표면의 초록 큰 원과 땅속 보라 점선. 오른쪽 평평한 지도 위 긴 빨간 점선 자."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv3",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv3.webp"
+      ],
+      "use": "③ 곧은 길 패널 옆",
+      "alt": "같은 위도 두 점을 잇는 노란 위도선(중심을 지나지 않는 평면)과 북극을 넘는 초록 큰 원(중심을 지나는 평면)."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv4",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv4.webp"
+      ],
+      "use": "④ 휘어짐 패널 옆",
+      "alt": "북극·x축 끝·y축 끝을 잇는 직각 세 개짜리 구면 삼각형(행성 8분의 1)과 옆의 평평한 종이 삼각형 비교."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv5",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv5.webp"
+      ],
+      "use": "⑤ 찾기 패널 옆",
+      "alt": "z·x·y 축 끝에 선 하루·박사·주판봇, 세 사람의 빛 원이 한 점에서 만나고 그 점에서 세 축으로 점선이 내려간다."
+    },
+    {
+      "page": "index.html",
+      "id": "coord_lv6",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/coord_lv6.webp"
+      ],
+      "use": "⑥ 쫓기 패널 옆",
+      "alt": "행성에 닿은 투명한 판 위 빨간 걸음이 땅에서 뜨고, 중심 쪽 파란 화살표로 다시 땅에 붙는다. 오른쪽에 임베딩 두 화살표와 사이각."
+    },
+    {
+      "page": "index.html",
+      "id": "track_pure",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/track_pure.webp"
+      ],
+      "use": "대결 결과 아래",
+      "alt": "초파리 연구원이 X3의 지금 자리만 겨냥해 뒤따라 휘는 추적 곡선."
+    },
+    {
+      "page": "index.html",
+      "id": "track_lead",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/track_lead.webp"
+      ],
+      "use": "대결 결과 아래",
+      "alt": "주판봇이 하루가 계산한 만남 지점(노란 표시)까지 큰 원 하나로 곧게 가서 X3를 앞지른다."
+    },
+    {
+      "page": "index.html",
+      "id": "track_equal",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/track_equal.webp"
+      ],
+      "use": "관제실 쫓기",
+      "alt": "X3가 시아에게서 큰 원을 따라 곧게 멀어지지만 정반대 점을 지나 다시 다가오고, 시아는 짧은 길로 그 길목에 먼저 가서 기다린다."
+    },
+    {
+      "page": "index.html",
+      "id": "track_zigzag",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/track_zigzag.webp"
+      ],
+      "use": "관제실 AI 판단 코너",
+      "alt": "지그재그로 달리는 X3 때문에 주판봇의 예측 표시가 자꾸 빗나가고, 초파리 연구원이 바짝 뒤따른다."
+    },
+    {
+      "page": "index.html",
+      "id": "lab_intro",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/lab_intro.webp"
+      ],
+      "use": "실험실 안내(히어로 아래)",
+      "alt": "하루가 홀로그램 좌표축 앞에서 시범을 보이고, 시아와 모아가 계산기를 들고 똑같이 따라 한다."
+    },
+    {
+      "page": "index.html",
+      "id": "lab_success",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/lab_success.webp"
+      ],
+      "use": "실험실 끝 맺음 그림",
+      "alt": "시아와 모아가 하이파이브하고 하루가 박수를 친다. 미공개 셋이 실험대 뒤에서 응원한다."
+    },
+    {
+      "page": "index.html",
+      "id": "scene_outro",
+      "kind": "scene",
+      "status": "ok",
+      "method": "GPT 이미지 API → build/place_images.py",
+      "size": "1200x800",
+      "files": [
+        "img/scene_outro.webp"
+      ],
+      "use": "아웃트로",
+      "alt": "저녁노을 아래 아홉 식구가 북극 언덕에 모여 앉고, 숨어 있던 X1·X2·X3가 나와 함께한다."
+    }
   ],
-  "ontology": {"pages": [{"path": "index.html", "kg": true, "export": true}]},
-  "i18n": {"langs": ["ko"], "pages": ["index.html"]}
+  "ontology": {
+    "pages": [
+      {
+        "path": "index.html",
+        "kg": true,
+        "export": true
+      }
+    ]
+  },
+  "i18n": {
+    "langs": [
+      "ko"
+    ],
+    "pages": [
+      "index.html"
+    ]
+  }
 }

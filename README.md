@@ -36,10 +36,13 @@
 | `genspark/GENSPARK_요청서_sphere_tag_lab.md` | Genspark 그림 요청서: 표지 1 + 장면 8, 대화 4개, 저장 이름 체크리스트 |
 | `IMG_spec_sphere_tag_lab.md`, `cover_manifest.json` | 이미지 명세서, 표지 현황판용 목록 |
 
+## 그림
+표지와 그림 23장(이야기 장면 · 3D 좌표 일러스트 · 3D 추적 일러스트 · 실험실)은 GPT 이미지 API로 만들었습니다(`gpt_api/`). 받은 `out/` 폴더는 `python3 build/place_images.py <out 폴더>`로 페이지 크기로 바꿔 넣습니다. `build/make_cover.py`는 코드로 그린 대체 표지라, 다시 돌리면 GPT 표지를 덮어씁니다.
+
 ## 다시 만들기
 ```bash
 python3 build/make_sprites.py ../ahnboat_lab_explainer      # 캐릭터 그림 고르기
-python3 build/make_cover.py ../ahnboat_lab_explainer        # 코드 픽셀 표지
+python3 build/place_images.py ../out                        # GPT 그림 넣기 (코드 대체 표지는 make_cover.py)
 python3 build/kg_defs.py                                   # 지식 그래프·참고문헌·서지
 node build/build.js                                        # index.html 조립
 node code/check_numbers.js && python3 code/check_page.py   # 검산·브라우저 검사
